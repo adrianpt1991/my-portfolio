@@ -1,4 +1,5 @@
-<section id="projects" class="relative h-full lg:h-dvh text-[#000235] px-6 py-16 flex flex-col items-center text-center bg-[#9FB0CE]">
+<section id="projects"
+    class="relative h-full lg:h-dvh text-[#000235] px-6 py-16 flex flex-col items-center text-center bg-[#9FB0CE]">
     <!-- Section content -->
     <div class="w-full h-full container mx-auto">
         <!-- Section title -->
@@ -15,28 +16,76 @@
             <!-- Projects grid -->
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-8 mt-4">
                 <!-- Column #1 -->
-                <div class="grid gap-4 lg:gap-8">
-                    <div class="w-44 lg:w-80 h-48 rounded-xl shadow bg-[#FDFDFD]"></div>
-                    <div class="w-44 lg:w-80 h-60 rounded-xl shadow bg-[#000235]"></div>
-                </div> 
+                <div class="grid gap-4 lg:gap-8 h-fit">
+                    @for (project of column1Projects; track project.title) {
+                    <a [href]="project.link" target="_blank"
+                        class="block w-full rounded-xl shadow overflow-hidden group relative hover:scale-[1.02] transition-transform duration-300"
+                        [style.background-color]="project.color" [class.text-white]="project.color === '#000235'"
+                        [class.text-[#000235]]="project.color !== '#000235'">
+                        <div class="p-6 flex flex-col h-full min-h-[12rem] justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">{{ project.title }}</h3>
+                                <p class="text-sm opacity-80">{{ project.description }}</p>
+                            </div>
+                            @if (project.imageUrl) {
+                            <img [ngSrc]="project.imageUrl" width="100" height="100"
+                                class="self-end mt-4 object-contain" alt="{{ project.title }} logo">
+                            }
+                        </div>
+                    </a>
+                    }
+                </div>
                 <!-- Column #2 -->
-                <div class="grid gap-4 lg:gap-8">
-                    <div class="w-44 lg:w-80 h-60 rounded-xl shadow bg-[#E3EAF1]"></div>
-                    <div class="w-44 lg:w-80 h-44 rounded-xl shadow bg-[#FDFDFD]"></div>
+                <div class="grid gap-4 lg:gap-8 h-fit">
+                    @for (project of column2Projects; track project.title) {
+                    <a [href]="project.link" target="_blank"
+                        class="block w-full rounded-xl shadow overflow-hidden group relative hover:scale-[1.02] transition-transform duration-300"
+                        [style.background-color]="project.color" [class.text-white]="project.color === '#000235'"
+                        [class.text-[#000235]]="project.color !== '#000235'">
+                        <div class="p-6 flex flex-col h-full min-h-[12rem] justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">{{ project.title }}</h3>
+                                <p class="text-sm opacity-80">{{ project.description }}</p>
+                            </div>
+                            @if (project.imageUrl) {
+                            <img [ngSrc]="project.imageUrl" width="100" height="100" target="_blank"
+                                class="self-end mt-4 object-contain" alt="{{ project.title }} logo">
+                            }
+                        </div>
+                    </a>
+                    }
                 </div>
                 <!-- Column #3 -->
-                <div class="grid col-span-2 grid-cols-2 lg:col-span-1 lg:grid-cols-1 gap-4 lg:gap-8">
-                    <div class="w-44 lg:w-80 h-44 rounded-xl shadow bg-[#000235]"></div>
-                    <div class="w-44 lg:w-80 h-60 rounded-xl shadow bg-[#E3EAF1]"></div>
-                </div>    
+                <div class="grid col-span-2 grid-cols-2 lg:col-span-1 lg:grid-cols-1 gap-4 lg:gap-8 h-fit">
+                    @for (project of column3Projects; track project.title) {
+                    <a [href]="project.link" target="_blank"
+                        class="block w-full rounded-xl shadow overflow-hidden group relative hover:scale-[1.02] transition-transform duration-300"
+                        [style.background-color]="project.color" [class.text-white]="project.color === '#000235'"
+                        [class.text-[#000235]]="project.color !== '#000235'">
+                        <div class="p-6 flex flex-col h-full min-h-[12rem] justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">{{ project.title }}</h3>
+                                <p class="text-sm opacity-80">{{ project.description }}</p>
+                            </div>
+                            @if (project.imageUrl) {
+                            <img [ngSrc]="project.imageUrl" width="100" height="100"
+                                class="self-end mt-4 object-contain" alt="{{ project.title }} logo">
+                            }
+                        </div>
+                    </a>
+                    }
+                </div>
             </div>
             <!-- Load more button -->
-            <a href="#" class="mt-4 w-fit border px-6 py-3 rounded-full bg-transparent text-white border-white font-semibold hover:bg-[#000235] hover:border-none transition">
+            <a href="#"
+                class="mt-4 w-fit border px-6 py-3 rounded-full bg-transparent text-white border-white font-semibold hover:bg-[#000235] hover:border-none transition">
                 LOAD MORE
             </a>
         </div>
     </div>
     <!-- Elipse shapes -->
-    <img class="absolute -top-32 left-0 hidden lg:block" width="60" height="250" ngSrc="assets/images/elipse-left.webp" loading="lazy" alt="Elipse left" />
-    <img class="absolute bottom-0 right-0 hidden lg:block" width="60" height="250" ngSrc="assets/images/elipse-right.webp" loading="lazy" alt="Elipse right" />
+    <img class="absolute -top-32 left-0 hidden lg:block" width="60" height="250" ngSrc="assets/images/elipse-left.webp"
+        loading="lazy" alt="Elipse left" />
+    <img class="absolute bottom-0 right-0 hidden lg:block" width="60" height="250"
+        ngSrc="assets/images/elipse-right.webp" loading="lazy" alt="Elipse right" />
 </section>
