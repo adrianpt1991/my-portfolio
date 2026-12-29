@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "images": "npm install --no-save sharp@0.34.5 && node scripts/images.mjs"
   },
   "prettier": {
     "overrides": [
