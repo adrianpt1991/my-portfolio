@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+/* Only scan src/ for class names, not the whole repository. */
+@import "tailwindcss" source(".");
 
-@import "tailwindcss";
-
-@theme {
-  --font-outfit: "Outfit", sans-serif;
+@theme static {
+  --font-outfit: "Outfit", "Outfit Fallback", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;
 }
 
 body {
@@ -11,5 +11,5 @@ body {
 }
 
 html {
-  @apply scroll-smooth; 
+  @apply scroll-smooth;
 }

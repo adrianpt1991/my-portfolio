@@ -11,6 +11,55 @@
     content="Portfolio of Adrian Pelaez, a Frontend Engineer specializing in Angular, TypeScript, and scalable web applications. View projects, experience, and services."
   />
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Fonts: copied from @fontsource by angular.json. Declared here, not in styles.css, so the
+       file names stay stable for the preload and the URLs follow the base href. -->
+  <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Outfit";
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("assets/fonts/outfit-latin-wght-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      font-weight: 500;
+      font-display: swap;
+      src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+    }
+    /* System fonts resized to match the ones above, so the swap does not move the layout. */
+    @font-face {
+      font-family: "Outfit Fallback";
+      font-weight: 100 500;
+      src: local("Arial"), local("ArialMT");
+      size-adjust: 98.8%;
+      ascent-override: 101.2%;
+      descent-override: 26.3%;
+      line-gap-override: 0%;
+    }
+    @font-face {
+      font-family: "Outfit Fallback";
+      font-weight: 600 900;
+      src: local("Arial Bold"), local("Arial-BoldMT");
+      size-adjust: 94.9%;
+      ascent-override: 105.4%;
+      descent-override: 27.4%;
+      line-gap-override: 0%;
+    }
+    @font-face {
+      font-family: "JetBrains Mono Fallback";
+      src: local("Courier New"), local("CourierNewPSMT");
+      ascent-override: 102%;
+      descent-override: 30%;
+      line-gap-override: 0%;
+    }
+  </style>
 </head>
 <body>
   <app-root></app-root>
