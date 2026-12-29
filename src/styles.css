@@ -1,6 +1,10 @@
 /* Only scan src/ for class names, not the whole repository. */
 @import "tailwindcss" source(".");
 
+/* Landscape screens with room for two columns, and the ones with little height, like phones held sideways */
+@custom-variant wide (@media (orientation: landscape) and (min-width: 40rem));
+@custom-variant short (@media (orientation: landscape) and (max-height: 40rem));
+
 @theme static {
   --font-outfit: "Outfit", "Outfit Fallback", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;

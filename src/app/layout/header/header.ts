@@ -1,5 +1,5 @@
 import { CommonModule, NgOptimizedImage } from '@angular/common';
-import { afterEveryRender, Component, DestroyRef, inject, signal } from '@angular/core';
+import { afterEveryRender, Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 
 @Component({
   selector: 'app-header',
@@ -8,7 +8,15 @@ import { afterEveryRender, Component, DestroyRef, inject, signal } from '@angula
   styleUrl: './header.css'
 })
 export class Header {
+  readonly links = [
+    { id: 'home', label: '#home' },
+    { id: 'about', label: '#about-me' },
+    { id: 'services', label: '#services' },
+    { id: 'experience', label: '#experience' },
+    { id: 'projects', label: '#projects' },
+  ];
   menuOpen = signal(false);
+  private menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
   activeSection = signal<'home'|'about'|'services'|'experience'|'projects'>('home');
 
   private destroyRef = inject(DestroyRef);
@@ -50,6 +58,12 @@ export class Header {
         if (el) this.activeSection.set(id as any);
       }
     });
+  }
+
+  closeMenu() {
+    if (!this.menuOpen()) return;
+    this.menuOpen.set(false);
+    this.menuButton().nativeElement.focus();
   }
 
   isActive(id: string) {

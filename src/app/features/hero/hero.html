@@ -1,24 +1,32 @@
-<section id="home" class="relative h-dvh text-white px-6 py-16 flex flex-col items-center text-center bg-navy">
+<!-- Portrait screens stack the photo below the text. Wide ones put it on the right, --photo wide, and the text takes the rest -->
+<section id="home" class="relative overflow-hidden min-h-svh text-white flex flex-col bg-navy [--photo:min(53.4vw,calc((100svh-4rem)*0.972),48rem)]">
     <!-- Group circles -->
-    <img class="absolute top-24 left-8" width="122" height="105" ngSrc="assets/images/group-elipse.webp" priority="1" alt="Group Elipse" />
-    <!-- Profile Image -->
-    <img class="hidden absolute md:block bottom-0.5 right-0 w-3xl z-10" width="727" height="748" ngSrc="assets/images/profile.webp" priority="high" alt="Profile Photo" />
-    <!-- Ellipse Background -->
-    <img class="hidden absolute md:block bottom-0 right-0 w-3xl" width="860" height="603" ngSrc="assets/images/ellipse.webp" priority="1" alt="Ellipse shade" />
-    
-    <!--Mobile images-->
-    <img class="absolute block md:hidden bottom-0.5 right-0 w-80 z-10" width="320" height="310" ngSrc="assets/images/profile.webp" priority="high" alt="Profile Photo" />
-    <img class="absolute block md:hidden bottom-0 right-0 w-80" width="320" height="224" ngSrc="assets/images/ellipse.webp" priority="1" alt="Ellipse shade" />
+    <img class="absolute top-16 left-6 w-20 md:top-24 md:left-8 md:w-[122px] short:hidden" width="122" height="105" ngSrc="assets/images/group-elipse.webp" priority="1" alt="Group Elipse" />
 
     <!-- Text Content -->
-    <div class="w-full h-full container mx-auto">
-        <div class="flex flex-col justify-start mt-40 lg:justify-center lg:mt-0 lg:pt-24 text-left w-full lg:w-1/2 h-full gap-4">
-            <span class="font-medium text-section text-lead">Hi , I’m Adrian,</span>
-            <h1 class="text-title font-bold">I’M A Front End Engineer & Angular Expert</h1>
-            <p class="max-w-md font-mono text-lead">&lt;Clean, modern and scalable code with a focus on performance./&gt;</p>
-            <a href="#projects" class="mt-0 lg:mt-4 w-fit border border-white px-6 py-3 rounded-full text-white font-semibold hover:bg-white hover:text-navy transition">
-                VIEW MY PROJECTS
-            </a>
+    <div class="w-full px-6 pt-36 md:pt-56 wide:flex-1 wide:flex wide:items-center wide:pt-40 wide:pb-16 short:pt-16 short:pb-4">
+        <div class="container mx-auto">
+            <div class="flex flex-col gap-3 md:gap-4 short:gap-2 wide:max-w-3xl wide:w-[calc(50vw+50%-var(--photo)-1rem)]">
+                <span class="font-medium text-section text-lead">Hi , I’m Adrian,</span>
+                <h1 class="text-title font-bold short:text-[length:min(var(--text-title),11svh)]">I’M A Front End Engineer & Angular Expert</h1>
+                <p class="max-w-md font-mono text-lead">&lt;Clean, modern and scalable code with a focus on performance./&gt;</p>
+                <a href="#projects" class="mt-0 lg:mt-4 w-fit border border-white px-6 py-3 rounded-full text-white font-semibold hover:bg-white hover:text-navy transition">
+                    VIEW MY PROJECTS
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo: as big as its box allows, in the bottom right corner -->
+    <div class="relative flex-1 mt-4 min-h-68 wide:absolute wide:right-0 wide:top-16 wide:bottom-0 wide:mt-0 wide:min-h-0 wide:w-(--photo)">
+        <!-- cqh needs a box with a definite height, which a flex item does not have -->
+        <div class="absolute inset-0 [container-type:size]">
+            <div class="absolute bottom-0 right-0 w-[min(100cqw,100cqh,48rem)]">
+                <!-- Ellipse Background -->
+                <img class="absolute bottom-0 right-0 w-full" width="860" height="603" ngSrc="assets/images/ellipse.webp" priority="1" alt="Ellipse shade" />
+                <!-- Profile Image -->
+                <img class="relative w-full" width="768" height="746" ngSrc="assets/images/profile.webp" priority="high" alt="Profile Photo" />
+            </div>
         </div>
     </div>
 </section>

@@ -1,4 +1,4 @@
-<section id="experience" class="relative lg:min-h-dvh text-white px-6 py-16 flex flex-col items-center text-center bg-navy">
+<section id="experience" class="relative lg:min-h-svh text-white px-6 py-16 flex flex-col items-center text-center bg-navy">
     <!-- Section content -->
     <div class="w-full flex-1 flex flex-col container mx-auto">
         <!-- Section title -->
@@ -10,14 +10,14 @@
         <div class="relative z-10 flex justify-center mt-10">
             <div class="flex text-body -mb-8">
                 <button
-                    class="cursor-pointer px-8 py-6 shadow-[0_4px_4px_rgba(0,0,0,0.25)] border border-white rounded-s-full font-semibold transition-colors duration-300"
+                    class="cursor-pointer px-6 sm:px-8 py-6 shadow-[0_4px_4px_rgba(0,0,0,0.25)] border border-white rounded-s-full font-semibold transition-colors duration-300"
                     [ngClass]="{ 'bg-navy text-white': selectedTab() === 'experience', 'bg-section text-navy': selectedTab() !== 'experience' }"
                     (click)="selectTab('experience')"
                 >
                     EXPERIENCE
                 </button>
                 <button
-                    class="cursor-pointer px-8 py-6 shadow-[0_4px_4px_rgba(0,0,0,0.25)] border border-white rounded-e-full font-semibold transition-colors duration-300"
+                    class="cursor-pointer px-6 sm:px-8 py-6 shadow-[0_4px_4px_rgba(0,0,0,0.25)] border border-white rounded-e-full font-semibold transition-colors duration-300"
                     [ngClass]="{ 'bg-navy text-white': selectedTab() === 'education', 'bg-section text-navy': selectedTab() !== 'education' }"
                     (click)="selectTab('education')"
                 >
