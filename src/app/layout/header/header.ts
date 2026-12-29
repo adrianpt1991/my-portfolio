@@ -1,6 +1,9 @@
 import { NgOptimizedImage } from '@angular/common';
 import { afterEveryRender, Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 
+/** Other sites on the same github.io address share the storage. */
+const POSITION_KEY = 'my-portfolio-scroll';
+
 @Component({
   selector: 'app-header',
   imports: [NgOptimizedImage],
@@ -22,13 +25,11 @@ export class Header {
   private destroyRef = inject(DestroyRef);
   private obs?: IntersectionObserver;
   private observed = new Set<Element>(); // avoid double-observing
-  /**
-   * The browser looks for the section in the URL before @defer adds it, so a new visit has to go there by hand.
-   * When reloading or going back, the browser restores the last position instead.
-   */
-  private isNewVisit = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type === 'navigate';
+  private landed = false;
 
   constructor() {
+    this.rememberPosition();
+
     // Runs after *every* render; perfect for picking up @defer’ed content as it appears.
     afterEveryRender(() => {
       // Lazily create the observer once
@@ -53,10 +54,34 @@ export class Header {
         if (!this.observed.has(s)) {
           this.obs!.observe(s);
           this.observed.add(s);
-          if (this.isNewVisit && s.id === location.hash.slice(1) && scrollY === 0) s.scrollIntoView({ behavior: 'instant' });
         }
       });
+
+      if (!this.landed && sections.length > 1) {
+        this.landed = true;
+        this.land();
+      }
     });
+  }
+
+  private rememberPosition() {
+    // Not history.state: browsers drop the changes made to it while the page unloads
+    const save = () => sessionStorage.setItem(POSITION_KEY, String(scrollY));
+    addEventListener('pagehide', save);
+    this.destroyRef.onDestroy(() => removeEventListener('pagehide', save));
+  }
+
+  /**
+   * The browser looks for the section in the URL, or for the position to restore, before @defer adds the sections.
+   * So the page goes there by hand when they appear.
+   */
+  private land() {
+    const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    if (navigation?.type === 'navigate') {
+      if (scrollY === 0) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    } else {
+      scrollTo({ top: Number(sessionStorage.getItem(POSITION_KEY)), behavior: 'instant' });
+    }
   }
 
   closeMenu() {
