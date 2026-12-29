@@ -50,12 +50,25 @@ describe('Projects', () => {
     expect(element.querySelector('[aria-live]')?.textContent?.trim()).toBe('2 projects');
   });
 
-  it('should show nine projects first and the rest on demand', async () => {
-    expect(element.querySelectorAll('article').length).toBe(9);
-    buttonWith('more').click();
+  it('should show nine projects first, then all of them and back', async () => {
+    const cards = () => Array.from(element.querySelectorAll('article')).map((a) => a.textContent);
+    const initial = cards();
+    expect(initial.length).toBe(9);
+
+    buttonWith('Show 4 more').click();
     await fixture.whenStable();
     expect(element.querySelectorAll('article').length).toBe(PROJECTS.length);
-    expect(buttonWith('more')).toBeUndefined();
+
+    buttonWith('Show less').click();
+    await fixture.whenStable();
+    expect(cards()).toEqual(initial);
+    expect(buttonWith('Show 4 more')).toBeDefined();
+  });
+
+  it('should only offer more projects when the filter has them', async () => {
+    buttonWith('Frontend').click();
+    await fixture.whenStable();
+    expect(buttonWith('Show')).toBeUndefined();
   });
 
   it('should open the case study and give the focus back when it closes', async () => {

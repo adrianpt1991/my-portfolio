@@ -84,12 +84,12 @@
             }
         </div>
 
-        <!-- Show more -->
-        @if (hiddenCount() > 0) {
-        <button type="button" (click)="showMore()"
+        <!-- Show more / show less -->
+        @if (extraCount() > 0) {
+        <button #toggle type="button" (click)="showAll() ? showLess(toggle) : showMore()"
             class="self-center min-h-13 px-7 rounded-full border-[1.5px] border-navy font-semibold cursor-pointer hover:bg-navy hover:text-white transition
                 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-navy">
-            Show {{ hiddenCount() }} more
+            {{ showAll() ? 'Show less' : 'Show ' + extraCount() + ' more' }}
         </button>
         }
 

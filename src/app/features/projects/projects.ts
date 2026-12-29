@@ -44,7 +44,8 @@ export class Projects {
     return PROJECTS.filter((p) => filter === 'all' || p.category === filter);
   });
   readonly visible = computed(() => this.showAll() ? this.filtered() : this.filtered().slice(0, PAGE_SIZE));
-  readonly hiddenCount = computed(() => this.filtered().length - this.visible().length);
+  /** Projects beyond the first page: the ones "Show more" and "Show less" toggle. */
+  readonly extraCount = computed(() => Math.max(0, this.filtered().length - PAGE_SIZE));
   readonly columns = computed(() => toColumns(this.visible(), this.columnCount()));
 
   readonly selected = signal<Project | null>(null);
@@ -82,8 +83,14 @@ export class Projects {
   showMore() {
     const firstNew = this.filtered()[PAGE_SIZE];
     this.showAll.set(true);
-    // The button disappears, so move the focus to the first new card
+    // The button moves below the new cards, so move the focus to the first one
     afterNextRender(() => this.focusCard(firstNew.id), { injector: this.injector });
+  }
+
+  showLess(button: HTMLElement) {
+    this.showAll.set(false);
+    // The page gets shorter, so keep the button in view instead of landing on the next section
+    afterNextRender(() => button.scrollIntoView({ block: 'center', behavior: 'instant' }), { injector: this.injector });
   }
 
   openCaseStudy(project: Project) {
