@@ -31,8 +31,7 @@ export function toColumns(projects: Project[], count: number): ProjectCard[][] {
 @Component({
   selector: 'app-projects',
   imports: [Reveal],
-  templateUrl: './projects.html',
-  styleUrl: './projects.css'
+  templateUrl: './projects.html'
 })
 export class Projects {
   private injector = inject(Injector);

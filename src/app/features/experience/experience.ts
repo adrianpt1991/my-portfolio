@@ -4,8 +4,7 @@ import { Reveal } from '../../shared/reveal';
 @Component({
   selector: 'app-experience',
   imports: [Reveal],
-  templateUrl: './experience.html',
-  styleUrl: './experience.css'
+  templateUrl: './experience.html'
 })
 export class Experience {
   selectedTab = signal<'education' | 'experience'>('experience');

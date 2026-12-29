@@ -11,8 +11,7 @@ import { Contact } from './features/contact/contact';
 @Component({
   selector: 'app-root',
   imports: [Header, Hero, About, Footer, Services, Experience, Projects, Contact],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  templateUrl: './app.html'
 })
 export class App {
   protected readonly title = signal('my-portfolio');
