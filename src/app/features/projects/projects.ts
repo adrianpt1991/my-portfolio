@@ -20,37 +20,37 @@ export class Projects {
     {
       title: 'ZIWO App',
       description: 'Cloud Contact Center Solution in the MENA Region.',
-      color: '#FDFDFD',
+      color: 'var(--color-white)',
       link: 'https://www.ziwo.io/'
     },
     {
       title: 'Portfolio Website',
       description: 'A responsive portfolio website showcasing creative work and professional experience.',
-      color: '#000235',
+      color: 'var(--color-navy)',
       link: 'https://adrianpt1991.github.io/my-portfolio'
     },
     {
       title: 'Task Management App',
       description: 'A collaborative task management tool for teams to organize and track progress.',
-      color: '#E3EAF1',
+      color: 'var(--color-shape)',
       link: 'https://adrianpt1991.github.io/task-manager'
     },
     {
       title: 'E-commerce store',
       description: 'E-commerce store for selling products.',
-      color: '#FDFDFD',
+      color: 'var(--color-white)',
       link: 'https://www.hm.com.uy/'
     },
     {
       title: 'E-commerce store',
       description: 'E-commerce store for selling products.',
-      color: '#FDFDFD',
+      color: 'var(--color-white)',
       link: 'https://betabel.com.uy/'
     },
     {
       title: 'E-commerce store',
       description: 'E-commerce store for selling products.',
-      color: '#FDFDFD',
+      color: 'var(--color-white)',
       link: 'https://www.concesionario.mariniosport.com'
     },
   ];

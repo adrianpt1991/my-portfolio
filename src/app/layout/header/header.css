@@ -1,1 +1,6 @@
-.active-link { @apply text-[#000235]; }
+.active-link {
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}

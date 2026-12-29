@@ -1,17 +1,17 @@
-<section id="contact" class="relative h-full lg:h-dvh text-white px-6 py-16 flex flex-col items-center text-center bg-[#000235]">
+<section id="contact" class="relative lg:min-h-dvh text-white px-6 py-16 flex flex-col items-center text-center bg-navy">
     <!-- Section content -->
-    <div class="w-full h-full container mx-auto">
+    <div class="w-full flex-1 flex flex-col container mx-auto">
         <!-- Section title -->
         <div class="flex items-center gap-4 text-white">
-            <span class="w-full border-b border-white"></span>
-            <span class="text-3xl font-medium min-w-48">/contact-me</span>
+            <span class="flex-1 border-b border-white"></span>
+            <h2 class="shrink-0 text-title">/contact-me</h2>
         </div>
         <!-- Content -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-8 mt-0 lg:mt-8 w-full h-full px-4 py-8 lg:p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-8 mt-0 lg:mt-8 w-full flex-1 px-4 py-8 lg:p-8">
             <div class="flex flex-col gap-4 lg:gap-8 items-start">
                 <!-- Text -->
-                <span class="text-2xl font-bold">Let’s work together</span>
-                <span class="text-xl font-normal text-left max-w-md">
+                <h3 class="text-card font-bold">Let’s work together</h3>
+                <span class="font-mono text-lead text-left max-w-md">
                     &lt;I’m interested in freelance opportunities. 
                     However, if you have other request or question, 
                     don’t hesitate to contact me./&gt;
@@ -36,14 +36,14 @@
                         type="text"
                         autocomplete="name"
                         placeholder="Name *"
-                        class="w-full rounded-full bg-[#9FB0CE] bg-opacity-80 text-[#000235] placeholder-white/90 px-6 py-3 outline-none
+                        class="w-full rounded-full bg-section text-navy placeholder:text-navy/80 px-6 py-3 outline-none
                                 focus:ring-2 focus:ring-white/60"
                         [value]="form.value.name"
                         (input)="onNameInput($event)"
                         [attr.aria-invalid]="form.controls['name'].invalid && form.controls['name'].touched"
                     />
                     @if (form.controls['name'].errors && form.controls['name'].touched) {
-                        <p class="mt-2 text-sm text-white text-left">Please enter your name (min 2 chars).</p>
+                        <p class="mt-2 text-label text-white text-left">Please enter your name (min 2 chars).</p>
                     }
                 </div>
 
@@ -55,14 +55,14 @@
                         type="email"
                         autocomplete="email"
                         placeholder="Email *"
-                        class="w-full rounded-full bg-[#9FB0CE] bg-opacity-80 text-[#000235] placeholder-white/90 px-6 py-3 outline-none
+                        class="w-full rounded-full bg-section text-navy placeholder:text-navy/80 px-6 py-3 outline-none
                                 focus:ring-2 focus:ring-white/60"
                         [value]="form.value.email"
                         (input)="onEmailInput($event)"
                         [attr.aria-invalid]="form.controls['email'].invalid && form.controls['email'].touched"
                     />
                     @if (form.controls['email'].errors && form.controls['email'].touched) {
-                        <p class="mt-2 text-sm text-white text-left">Please enter a valid email.</p>
+                        <p class="mt-2 text-label text-white text-left">Please enter a valid email.</p>
                     }
                 </div>
 
@@ -73,7 +73,7 @@
                         id="message"
                         rows="6"
                         placeholder="Type your message here"
-                        class="w-full rounded-[28px] bg-[#9FB0CE] bg-opacity-80 text-[#000235] placeholder-white/90 px-6 py-4 outline-none
+                        class="w-full rounded-[28px] bg-section text-navy placeholder:text-navy/80 px-6 py-4 outline-none
                                 focus:ring-2 focus:ring-white/60"
                         [value]="form.value.message"
                         (input)="onMessageInput($event)"
@@ -85,7 +85,7 @@
                     <button
                         type="submit"
                         class="inline-flex items-center justify-center rounded-full border border-white/40 w-52 px-8 py-3 font-semibold
-                                text-white hover:bg-white hover:text-[#000235] transition
+                                text-white hover:bg-white hover:text-navy transition
                                 disabled:opacity-60 disabled:cursor-not-allowed"
                         [disabled]="sending() || form.invalid"
                         [attr.aria-busy]="sending()"

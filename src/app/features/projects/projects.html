@@ -1,16 +1,16 @@
 <section id="projects"
-    class="relative h-full lg:h-dvh text-[#000235] px-6 py-16 flex flex-col items-center text-center bg-[#9FB0CE]">
+    class="relative lg:min-h-dvh text-navy px-6 py-16 flex flex-col items-center text-center bg-section">
     <!-- Section content -->
-    <div class="w-full h-full container mx-auto">
+    <div class="relative z-10 w-full flex-1 flex flex-col container mx-auto">
         <!-- Section title -->
-        <div class="flex items-center gap-4 text-white">
-            <span class="text-3xl font-medium min-w-40">/projects</span>
-            <span class="w-full border-b border-white"></span>
+        <div class="flex items-center gap-4">
+            <h2 class="shrink-0 text-title">/projects</h2>
+            <span class="flex-1 border-b border-navy"></span>
         </div>
         <!-- Content -->
         <div class="flex flex-col gap-4 px-2 py-4 lg:px-8 lg:py-16 items-center">
             <!-- Subtitle -->
-            <span class="text-xl text-center leading-8 max-w-md">
+            <span class="font-mono text-label text-center text-balance max-w-md">
                 &lt;Explore my collection of successful projects./&gt;
             </span>
             <!-- Projects grid -->
@@ -20,12 +20,12 @@
                     @for (project of column1Projects; track project.title) {
                     <a [href]="project.link" target="_blank"
                         class="block w-full rounded-xl shadow overflow-hidden group relative hover:scale-[1.02] transition-transform duration-300"
-                        [style.background-color]="project.color" [class.text-white]="project.color === '#000235'"
-                        [class.text-[#000235]]="project.color !== '#000235'">
+                        [style.background-color]="project.color" [class.text-white]="project.color === 'var(--color-navy)'"
+                        [class.text-navy]="project.color !== 'var(--color-navy)'">
                         <div class="p-6 flex flex-col h-full min-h-[12rem] justify-between">
                             <div>
-                                <h3 class="font-bold text-lg mb-2">{{ project.title }}</h3>
-                                <p class="text-sm opacity-80">{{ project.description }}</p>
+                                <h3 class="font-bold text-body lg:text-card mb-2">{{ project.title }}</h3>
+                                <p class="text-body opacity-80">{{ project.description }}</p>
                             </div>
                             @if (project.imageUrl) {
                             <img [ngSrc]="project.imageUrl" width="100" height="100"
@@ -40,12 +40,12 @@
                     @for (project of column2Projects; track project.title) {
                     <a [href]="project.link" target="_blank"
                         class="block w-full rounded-xl shadow overflow-hidden group relative hover:scale-[1.02] transition-transform duration-300"
-                        [style.background-color]="project.color" [class.text-white]="project.color === '#000235'"
-                        [class.text-[#000235]]="project.color !== '#000235'">
+                        [style.background-color]="project.color" [class.text-white]="project.color === 'var(--color-navy)'"
+                        [class.text-navy]="project.color !== 'var(--color-navy)'">
                         <div class="p-6 flex flex-col h-full min-h-[12rem] justify-between">
                             <div>
-                                <h3 class="font-bold text-lg mb-2">{{ project.title }}</h3>
-                                <p class="text-sm opacity-80">{{ project.description }}</p>
+                                <h3 class="font-bold text-body lg:text-card mb-2">{{ project.title }}</h3>
+                                <p class="text-body opacity-80">{{ project.description }}</p>
                             </div>
                             @if (project.imageUrl) {
                             <img [ngSrc]="project.imageUrl" width="100" height="100" target="_blank"
@@ -60,12 +60,12 @@
                     @for (project of column3Projects; track project.title) {
                     <a [href]="project.link" target="_blank"
                         class="block w-full rounded-xl shadow overflow-hidden group relative hover:scale-[1.02] transition-transform duration-300"
-                        [style.background-color]="project.color" [class.text-white]="project.color === '#000235'"
-                        [class.text-[#000235]]="project.color !== '#000235'">
+                        [style.background-color]="project.color" [class.text-white]="project.color === 'var(--color-navy)'"
+                        [class.text-navy]="project.color !== 'var(--color-navy)'">
                         <div class="p-6 flex flex-col h-full min-h-[12rem] justify-between">
                             <div>
-                                <h3 class="font-bold text-lg mb-2">{{ project.title }}</h3>
-                                <p class="text-sm opacity-80">{{ project.description }}</p>
+                                <h3 class="font-bold text-body lg:text-card mb-2">{{ project.title }}</h3>
+                                <p class="text-body opacity-80">{{ project.description }}</p>
                             </div>
                             @if (project.imageUrl) {
                             <img [ngSrc]="project.imageUrl" width="100" height="100"
@@ -78,7 +78,7 @@
             </div>
             <!-- Load more button -->
             <a href="#"
-                class="mt-4 w-fit border px-6 py-3 rounded-full bg-transparent text-white border-white font-semibold hover:bg-[#000235] hover:border-none transition">
+                class="mt-4 w-fit border px-6 py-3 rounded-full bg-transparent text-navy border-navy font-semibold hover:bg-navy hover:text-white transition">
                 LOAD MORE
             </a>
         </div>
