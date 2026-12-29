@@ -54,3 +54,10 @@ html:has(dialog[open]) {
   overflow: hidden;
   scrollbar-gutter: stable;
 }
+
+/* Print the content that has not been revealed yet */
+@media print {
+  [appReveal] {
+    opacity: 1 !important;
+  }
+}
