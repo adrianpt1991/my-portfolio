@@ -1,10 +1,14 @@
 <section id="projects"
-    class="relative overflow-hidden bg-section text-navy px-6 pt-[clamp(96px,11.8vw,170px)] pb-[clamp(150px,19.5vw,280px)]">
-    <!-- Decorative shapes -->
+    class="relative overflow-x-clip bg-section text-navy px-6 pt-[clamp(96px,11.8vw,170px)] pb-[clamp(150px,19.5vw,280px)]">
+    <!-- Decorative shapes. The light ones go last, over the diagonals, and slide out of the screen when the side margins shrink -->
     <div aria-hidden="true" class="absolute -top-px left-0 w-full h-[clamp(20px,3.9vw,56px)] bg-navy [clip-path:polygon(0_0,42%_0,0_100%)]"></div>
-    <div aria-hidden="true" class="absolute left-[min(-130px,calc(50vw-850px))] -top-20 w-[270px] h-[360px] rounded-[50%] bg-shape hidden lg:block"></div>
-    <div aria-hidden="true" class="absolute -right-[120px] bottom-[150px] w-[230px] h-[430px] rounded-[50%] bg-shape hidden lg:block"></div>
     <div aria-hidden="true" class="absolute -bottom-px left-0 w-full h-[clamp(80px,16vw,230px)] bg-navy [clip-path:polygon(0_62%,100%_0,100%_100%,0_100%)]"></div>
+    <svg aria-hidden="true" viewBox="0 0 88 420" class="absolute -top-45 left-[min(0px,calc(50vw-40rem))] w-22 h-105 fill-shape hidden lg:block">
+        <path d="M0 0C46 26 88 103 88 188C88 228 79 278 51 333L0 420Z" />
+    </svg>
+    <svg aria-hidden="true" viewBox="0 0 88 420" class="absolute bottom-[calc(clamp(80px,16vw,230px)-186px)] right-[min(0px,calc(50vw-40rem))] w-22 h-105 -scale-x-100 fill-shape hidden lg:block">
+        <path d="M0 0C46 26 88 103 88 188C88 228 79 278 51 333L0 420Z" />
+    </svg>
 
     <!-- Section content -->
     <div class="relative z-10 w-full max-w-[1120px] mx-auto flex flex-col gap-10">
