@@ -1,91 +1,154 @@
 <section id="projects"
-    class="relative lg:min-h-dvh text-navy px-6 py-16 flex flex-col items-center text-center bg-section">
+    class="relative overflow-hidden bg-section text-navy px-6 pt-[clamp(96px,11.8vw,170px)] pb-[clamp(150px,19.5vw,280px)]">
+    <!-- Decorative shapes -->
+    <div aria-hidden="true" class="absolute -top-px left-0 w-full h-[clamp(20px,3.9vw,56px)] bg-navy [clip-path:polygon(0_0,42%_0,0_100%)]"></div>
+    <div aria-hidden="true" class="absolute left-[min(-130px,calc(50vw-850px))] -top-20 w-[270px] h-[360px] rounded-[50%] bg-shape hidden lg:block"></div>
+    <div aria-hidden="true" class="absolute -right-[120px] bottom-[150px] w-[230px] h-[430px] rounded-[50%] bg-shape hidden lg:block"></div>
+    <div aria-hidden="true" class="absolute -bottom-px left-0 w-full h-[clamp(80px,16vw,230px)] bg-navy [clip-path:polygon(0_62%,100%_0,100%_100%,0_100%)]"></div>
+
     <!-- Section content -->
-    <div class="relative z-10 w-full flex-1 flex flex-col container mx-auto">
+    <div class="relative z-10 w-full max-w-[1120px] mx-auto flex flex-col gap-10">
         <!-- Section title -->
-        <div class="flex items-center gap-4">
-            <h2 class="shrink-0 text-title">/projects</h2>
-            <span class="flex-1 border-b border-navy"></span>
-        </div>
-        <!-- Content -->
-        <div class="flex flex-col gap-4 px-2 py-4 lg:px-8 lg:py-16 items-center">
-            <!-- Subtitle -->
-            <span class="font-mono text-label text-center text-balance max-w-md">
-                &lt;Explore my collection of successful projects./&gt;
-            </span>
-            <!-- Projects grid -->
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-8 mt-4">
-                <!-- Column #1 -->
-                <div class="grid gap-4 lg:gap-8 h-fit">
-                    @for (project of column1Projects; track project.title) {
-                    <a [href]="project.link" target="_blank"
-                        class="block w-full rounded-xl shadow overflow-hidden group relative hover:scale-[1.02] transition-transform duration-300"
-                        [style.background-color]="project.color" [class.text-white]="project.color === 'var(--color-navy)'"
-                        [class.text-navy]="project.color !== 'var(--color-navy)'">
-                        <div class="p-6 flex flex-col h-full min-h-[12rem] justify-between">
-                            <div>
-                                <h3 class="font-bold text-body lg:text-card mb-2">{{ project.title }}</h3>
-                                <p class="text-body opacity-80">{{ project.description }}</p>
-                            </div>
-                            @if (project.imageUrl) {
-                            <img [ngSrc]="project.imageUrl" width="100" height="100"
-                                class="self-end mt-4 object-contain" alt="{{ project.title }} logo">
-                            }
-                        </div>
-                    </a>
-                    }
-                </div>
-                <!-- Column #2 -->
-                <div class="grid gap-4 lg:gap-8 h-fit">
-                    @for (project of column2Projects; track project.title) {
-                    <a [href]="project.link" target="_blank"
-                        class="block w-full rounded-xl shadow overflow-hidden group relative hover:scale-[1.02] transition-transform duration-300"
-                        [style.background-color]="project.color" [class.text-white]="project.color === 'var(--color-navy)'"
-                        [class.text-navy]="project.color !== 'var(--color-navy)'">
-                        <div class="p-6 flex flex-col h-full min-h-[12rem] justify-between">
-                            <div>
-                                <h3 class="font-bold text-body lg:text-card mb-2">{{ project.title }}</h3>
-                                <p class="text-body opacity-80">{{ project.description }}</p>
-                            </div>
-                            @if (project.imageUrl) {
-                            <img [ngSrc]="project.imageUrl" width="100" height="100" target="_blank"
-                                class="self-end mt-4 object-contain" alt="{{ project.title }} logo">
-                            }
-                        </div>
-                    </a>
-                    }
-                </div>
-                <!-- Column #3 -->
-                <div class="grid col-span-2 grid-cols-2 lg:col-span-1 lg:grid-cols-1 gap-4 lg:gap-8 h-fit">
-                    @for (project of column3Projects; track project.title) {
-                    <a [href]="project.link" target="_blank"
-                        class="block w-full rounded-xl shadow overflow-hidden group relative hover:scale-[1.02] transition-transform duration-300"
-                        [style.background-color]="project.color" [class.text-white]="project.color === 'var(--color-navy)'"
-                        [class.text-navy]="project.color !== 'var(--color-navy)'">
-                        <div class="p-6 flex flex-col h-full min-h-[12rem] justify-between">
-                            <div>
-                                <h3 class="font-bold text-body lg:text-card mb-2">{{ project.title }}</h3>
-                                <p class="text-body opacity-80">{{ project.description }}</p>
-                            </div>
-                            @if (project.imageUrl) {
-                            <img [ngSrc]="project.imageUrl" width="100" height="100"
-                                class="self-end mt-4 object-contain" alt="{{ project.title }} logo">
-                            }
-                        </div>
-                    </a>
-                    }
-                </div>
+        <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-4 lg:gap-7">
+                <h2 class="shrink-0 text-title">/projects</h2>
+                <span class="flex-1 h-[1.5px] bg-card-dark/45"></span>
             </div>
-            <!-- Load more button -->
-            <a href="#"
-                class="mt-4 w-fit border px-6 py-3 rounded-full bg-transparent text-navy border-navy font-semibold hover:bg-navy hover:text-white transition">
-                LOAD MORE
+            <p class="font-mono text-label">&lt;Selected work: what I built, my role and the result./&gt;</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div role="group" aria-label="Filter projects" class="flex flex-wrap gap-2.5">
+                @for (category of categories; track category.id) {
+                <button type="button" [attr.aria-pressed]="filter() === category.id" (click)="setFilter(category.id)"
+                    class="min-h-11 px-4.5 rounded-full border-[1.5px] border-card-dark text-small font-medium cursor-pointer
+                        not-aria-pressed:hover:bg-navy/10 aria-pressed:bg-navy aria-pressed:border-navy aria-pressed:text-white
+                        focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-navy">
+                    {{ category.label }}
+                </button>
+                }
+            </div>
+            <p aria-live="polite" class="font-mono text-label">
+                {{ filtered().length }} {{ filtered().length === 1 ? 'project' : 'projects' }}
+            </p>
+        </div>
+
+        <!-- Cards -->
+        <div class="flex items-start gap-6">
+            @for (column of columns(); track $index) {
+            <div class="flex-1 min-w-0 flex flex-col gap-6">
+                @for (card of column; track card.project.id) {
+                @let project = card.project;
+                <article [attr.data-tone]="card.dark ? 'dark' : 'light'"
+                    class="group relative flex flex-col gap-3.5 p-[26px] rounded-[18px] bg-card-light data-[tone=dark]:bg-card-dark data-[tone=dark]:text-surface
+                        transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(0,0,46,0.2)]
+                        motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                    <div class="flex items-start justify-between gap-3 min-h-[34px]">
+                        <span class="pt-0.5 font-mono text-tag text-muted group-data-[tone=dark]:text-muted-on-dark">{{ card.number }} {{ project.tag }}</span>
+                        @if (project.link) {
+                        <!-- Without a case study, this link covers the whole card -->
+                        <a [href]="project.link" target="_blank" rel="noopener" [attr.aria-label]="'Open ' + project.title + ' in a new tab'"
+                            [attr.id]="project.caseStudy ? null : 'project-' + project.id"
+                            class="size-11 -mt-2.5 -mr-2.5 shrink-0 flex items-center justify-center rounded-full hover:bg-white/20"
+                            [class]="project.caseStudy
+                                ? 'relative z-10 focus-visible:outline-3 focus-visible:outline-current'
+                                : 'after:absolute after:inset-0 after:rounded-[18px] focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-3 focus-visible:after:outline-navy'">
+                            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+                            </svg>
+                        </a>
+                        }
+                    </div>
+                    <h3 class="text-card">
+                        @if (project.caseStudy) {
+                        <!-- Covers the whole card, below the external link -->
+                        <button type="button" aria-haspopup="dialog" [id]="'project-' + project.id" (click)="openCaseStudy(project)"
+                            class="text-left cursor-pointer after:absolute after:inset-0 after:rounded-[18px]
+                                focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-3 focus-visible:after:outline-navy">
+                            {{ project.title }}
+                        </button>
+                        } @else {
+                        {{ project.title }}
+                        }
+                    </h3>
+                    <p class="text-small text-muted group-data-[tone=dark]:text-muted-on-dark">{{ project.description }}</p>
+                    <ul aria-label="Technologies" class="flex flex-wrap gap-1.5 pt-1">
+                        @for (tech of project.stack; track tech) {
+                        <li class="px-2.5 py-1 rounded-full text-tag font-medium bg-white/75 text-card-dark group-data-[tone=dark]:bg-white/14 group-data-[tone=dark]:text-surface">{{ tech }}</li>
+                        }
+                    </ul>
+                </article>
+                }
+            </div>
+            }
+        </div>
+
+        <!-- Show more / show less -->
+        @if (extraCount() > 0) {
+        <button #toggle type="button" (click)="showAll() ? showLess(toggle) : showMore()"
+            class="self-center min-h-13 px-7 rounded-full border-[1.5px] border-navy font-semibold cursor-pointer hover:bg-navy hover:text-white transition
+                focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-navy">
+            {{ showAll() ? 'Show less' : 'Show ' + extraCount() + ' more' }}
+        </button>
+        }
+
+        <!-- GitHub -->
+        <div class="mt-2 flex flex-wrap items-center justify-center gap-5">
+            <span class="font-mono text-label">&lt;Want to see the code?/&gt;</span>
+            <a href="https://github.com/adrianpt1991" target="_blank" rel="noopener"
+                class="inline-flex items-center gap-2.5 min-h-13 px-7 rounded-full bg-navy text-white font-semibold hover:bg-card-dark transition
+                    focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-navy">
+                See more on GitHub
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
             </a>
         </div>
     </div>
-    <!-- Elipse shapes -->
-    <img class="absolute -top-32 left-0 hidden lg:block" width="60" height="250" ngSrc="assets/images/elipse-left.webp"
-        loading="lazy" alt="Elipse left" />
-    <img class="absolute bottom-0 right-0 hidden lg:block" width="60" height="250"
-        ngSrc="assets/images/elipse-right.webp" loading="lazy" alt="Elipse right" />
+
+    <!-- Case study -->
+    <dialog #dialog aria-labelledby="case-study-title" (close)="onDialogClose()"
+        (pointerdown)="pressedBackdrop = $event.target === dialog" (click)="onDialogClick($event)"
+        class="m-auto w-[min(780px,calc(100%-32px))] sm:w-[min(780px,calc(100%-48px))] max-w-none max-h-none overflow-hidden rounded-[22px] bg-surface text-navy text-left backdrop:bg-navy/62">
+        @if (selected(); as project) {
+        <div class="max-h-[calc(100dvh-48px)] overflow-y-auto overscroll-contain p-6 sm:p-10 flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-4">
+                <span class="font-mono text-tag text-muted">{{ project.tag }}</span>
+                <button type="button" autofocus aria-label="Close case study" (click)="dialog.close()"
+                    class="size-11 shrink-0 flex items-center justify-center rounded-full bg-card-light cursor-pointer hover:bg-section/60
+                        focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-navy">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                </button>
+            </div>
+            <h3 id="case-study-title" class="text-[clamp(1.75rem,1.5rem+1.1vw,2.5rem)] leading-[1.05] font-semibold">{{ project.title }}</h3>
+            <p class="text-lg leading-normal text-muted">{{ project.description }}</p>
+            <ul aria-label="Technologies" class="flex flex-wrap gap-2">
+                @for (tech of project.stack; track tech) {
+                <li class="px-3 py-1 rounded-full text-tag font-medium bg-card-dark text-surface">{{ tech }}</li>
+                }
+            </ul>
+            <dl class="mt-2 grid sm:grid-cols-2 gap-4">
+                @for (block of caseStudyBlocks(); track block.label) {
+                <div class="flex flex-col gap-2 p-5 rounded-[14px] bg-white sm:last:odd:col-span-2">
+                    <dt class="font-mono text-tag uppercase tracking-[0.08em] text-muted">{{ block.label }}</dt>
+                    <dd class="text-base leading-normal">{{ block.text }}</dd>
+                </div>
+                }
+            </dl>
+            @if (project.link) {
+            <a [href]="project.link" target="_blank" rel="noopener"
+                class="self-start inline-flex items-center gap-2 min-h-12 px-5.5 rounded-full bg-navy text-white font-semibold hover:bg-card-dark transition
+                    focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-navy">
+                Visit project
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 4h6v6M20 4l-9 9" />
+                </svg>
+            </a>
+            }
+        </div>
+        }
+    </dialog>
 </section>
