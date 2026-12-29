@@ -36,7 +36,7 @@
                 "output": "assets/fonts"
               },
               {
-                "glob": "jetbrains-mono-latin-{400,500}-normal.woff2",
+                "glob": "jetbrains-mono-latin-400-normal.woff2",
                 "input": "node_modules/@fontsource/jetbrains-mono/files",
                 "output": "assets/fonts"
               }

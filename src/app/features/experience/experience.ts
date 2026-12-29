@@ -1,9 +1,8 @@
-import { CommonModule } from '@angular/common';
 import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-experience',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './experience.html',
   styleUrl: './experience.css'
 })

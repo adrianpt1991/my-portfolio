@@ -11,6 +11,10 @@
     content="Portfolio of Adrian Pelaez, a Frontend Engineer specializing in Angular, TypeScript, and scalable web applications. View projects, experience, and services."
   />
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Hero photo: found before Angular starts. Keep imagesrcset and imagesizes equal to srcset and sizes in hero.html -->
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+    imagesrcset="assets/images/profile-480.avif 480w, assets/images/profile-640.avif 640w, assets/images/profile-768.avif 768w, assets/images/profile-960.avif 960w, assets/images/profile-1280.avif 1280w, assets/images/profile-1536.avif 1536w"
+    imagesizes="(orientation: landscape) and (min-width: 40rem) min(53.4vw, calc((100svh - 4rem) * 0.972), 48rem), min(100vw, max(17rem, calc(100svh - 28rem)), 48rem)">
   <!-- Fonts: copied from @fontsource by angular.json. Declared here, not in styles.css, so the
        file names stay stable for the preload and the URLs follow the base href. -->
   <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,12 +30,6 @@
       font-weight: 400;
       font-display: swap;
       src: url("assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
-    }
-    @font-face {
-      font-family: "JetBrains Mono";
-      font-weight: 500;
-      font-display: swap;
-      src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
     }
     /* System fonts resized to match the ones above, so the swap does not move the layout. */
     @font-face {

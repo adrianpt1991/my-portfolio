@@ -1,7 +1,7 @@
 <!-- Portrait screens stack the photo below the text. Wide ones put it on the right, --photo wide, and the text takes the rest -->
 <section id="home" class="relative overflow-hidden min-h-svh text-white flex flex-col bg-navy [--photo:min(53.4vw,calc((100svh-4rem)*0.972),48rem)]">
     <!-- Group circles -->
-    <img class="absolute top-16 left-6 w-20 md:top-24 md:left-8 md:w-[122px] short:hidden" width="122" height="105" ngSrc="assets/images/group-elipse.webp" priority="1" alt="Group Elipse" />
+    <img class="absolute top-16 left-6 w-20 md:top-24 md:left-8 md:w-[122px] short:hidden" width="122" height="105" ngSrc="assets/images/group-elipse.webp" loading="eager" alt="Group Elipse" />
 
     <!-- Text Content -->
     <div class="w-full px-6 pt-36 md:pt-56 wide:flex-1 wide:flex wide:items-center wide:pt-40 wide:pb-16 short:pt-16 short:pb-4">
@@ -23,9 +23,14 @@
         <div class="absolute inset-0 [container-type:size]">
             <div class="absolute bottom-0 right-0 w-[min(100cqw,100cqh,48rem)]">
                 <!-- Ellipse Background -->
-                <img class="absolute bottom-0 right-0 w-full" width="860" height="603" ngSrc="assets/images/ellipse.webp" priority="1" alt="Ellipse shade" />
-                <!-- Profile Image -->
-                <img class="relative w-full" width="768" height="746" ngSrc="assets/images/profile.webp" priority="high" alt="Profile Photo" />
+                <img class="absolute bottom-0 right-0 w-full" width="860" height="603" ngSrc="assets/images/ellipse.webp" loading="eager" alt="Ellipse shade" />
+                <!-- Profile Image: srcset and sizes must match the preload in index.html. Sizes: --photo, or the height the text leaves free -->
+                <picture>
+                    <source type="image/avif"
+                        srcset="assets/images/profile-480.avif 480w, assets/images/profile-640.avif 640w, assets/images/profile-768.avif 768w, assets/images/profile-960.avif 960w, assets/images/profile-1280.avif 1280w, assets/images/profile-1536.avif 1536w"
+                        sizes="(orientation: landscape) and (min-width: 40rem) min(53.4vw, calc((100svh - 4rem) * 0.972), 48rem), min(100vw, max(17rem, calc(100svh - 28rem)), 48rem)" />
+                    <img class="relative w-full" width="768" height="746" src="assets/images/profile-960.webp" fetchpriority="high" alt="Profile Photo" />
+                </picture>
             </div>
         </div>
     </div>
