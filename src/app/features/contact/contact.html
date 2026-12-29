@@ -34,15 +34,17 @@
                     <input
                         id="name"
                         type="text"
+                        required
                         autocomplete="name"
                         placeholder="Name *"
                         class="w-full rounded-full bg-section text-navy placeholder:text-navy/80 px-6 py-3"
                         [value]="form.value.name"
                         (input)="onNameInput($event)"
                         [attr.aria-invalid]="form.controls['name'].invalid && form.controls['name'].touched"
+                        [attr.aria-describedby]="form.controls['name'].invalid && form.controls['name'].touched ? 'name-error' : null"
                     />
                     @if (form.controls['name'].errors && form.controls['name'].touched) {
-                        <p class="mt-2 text-label text-white text-left">Please enter your name (min 2 chars).</p>
+                        <p id="name-error" class="mt-2 text-label text-white text-left">Please enter your name (min 2 chars).</p>
                     }
                 </div>
 
@@ -52,15 +54,17 @@
                     <input
                         id="email"
                         type="email"
+                        required
                         autocomplete="email"
                         placeholder="Email *"
                         class="w-full rounded-full bg-section text-navy placeholder:text-navy/80 px-6 py-3"
                         [value]="form.value.email"
                         (input)="onEmailInput($event)"
                         [attr.aria-invalid]="form.controls['email'].invalid && form.controls['email'].touched"
+                        [attr.aria-describedby]="form.controls['email'].invalid && form.controls['email'].touched ? 'email-error' : null"
                     />
                     @if (form.controls['email'].errors && form.controls['email'].touched) {
-                        <p class="mt-2 text-label text-white text-left">Please enter a valid email.</p>
+                        <p id="email-error" class="mt-2 text-label text-white text-left">Please enter a valid email.</p>
                     }
                 </div>
 
@@ -92,16 +96,19 @@
                     </button>
                 </div>
 
-                <!-- Status -->
-                @if (sent() === 'ok') {
-                    <p class="text-white mt-2">Thanks! Your message has been sent.</p>
-                }
-                @if (sent() === 'fail') {
-                    <p class="text-white mt-2">Sorry, something went wrong. Please try again.</p>
-                }
+                <!-- Status: always in the page, so screen readers announce the message when it appears.
+                     The negative margin cancels the form gap while it is empty -->
+                <div role="status" class="-mt-4 lg:-mt-8">
+                    @if (sent() === 'ok') {
+                        <p class="text-white mt-6 lg:mt-10">Thanks! Your message has been sent.</p>
+                    }
+                    @if (sent() === 'fail') {
+                        <p class="text-white mt-6 lg:mt-10">Sorry, something went wrong. Please try again.</p>
+                    }
+                </div>
             </form>
         </div>
     </div>
     <!-- Group circles -->
-    <img class="absolute bottom-4 left-6 w-20 md:bottom-8 md:left-8 md:w-[122px]" width="122" height="115" ngSrc="assets/images/group-elipse-3.webp" loading="lazy" alt="Group Elipse 3" />
+    <img class="absolute bottom-4 left-6 w-20 md:bottom-8 md:left-8 md:w-[122px]" width="122" height="115" ngSrc="assets/images/group-elipse-3.webp" loading="lazy" alt="" />
 </section>
