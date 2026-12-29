@@ -5,8 +5,7 @@ import { Reveal } from '../../shared/reveal';
 @Component({
   selector: 'app-about',
   imports: [NgOptimizedImage, Reveal],
-  templateUrl: './about.html',
-  styleUrl: './about.css'
+  templateUrl: './about.html'
 })
 export class About {
 

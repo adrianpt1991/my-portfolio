@@ -1,22 +1,24 @@
 <!-- header-->
 <app-header />
-<!-- hero section-->
-<app-hero />
-<!-- Loads right after the hero: the menu links need the sections in the page -->
-@defer (on immediate) {
-    <!-- about section -->
-    <app-about />
-    <!-- services section -->
-    <app-services />
-    <!-- experience section -->
-    <app-experience />
-    <!-- projects section -->
-    <app-projects />
-    <!-- contact section -->
-    <app-contact />
-    <!-- footer -->
-    <app-footer />
-}@placeholder {
-  <!-- Minimal DOM, no heavy JS -->
-  <div class="h-[400px] bg-gray-100 motion-safe:animate-pulse rounded-xl"></div>
-}
+<main>
+    <!-- hero section-->
+    <app-hero />
+    <!-- Loads right after the hero: the menu links need the sections in the page -->
+    @defer (on immediate) {
+        <!-- about section -->
+        <app-about />
+        <!-- services section -->
+        <app-services />
+        <!-- experience section -->
+        <app-experience />
+        <!-- projects section -->
+        <app-projects />
+        <!-- contact section -->
+        <app-contact />
+    } @placeholder {
+        <!-- Minimal DOM, no heavy JS -->
+        <div class="h-[400px] bg-gray-100 motion-safe:animate-pulse rounded-xl"></div>
+    }
+</main>
+<!-- footer -->
+<app-footer />

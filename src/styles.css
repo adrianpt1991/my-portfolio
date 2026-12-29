@@ -49,6 +49,22 @@ html {
   @apply motion-safe:scroll-smooth;
 }
 
+@layer base {
+  /* The focus ring of the whole site. Sections with a dark background set --focus to white */
+  :focus-visible {
+    outline: 3px solid var(--focus, var(--color-navy));
+    outline-offset: 3px;
+  }
+
+  /* Keep what the keyboard reaches below the fixed header */
+  a,
+  button,
+  input,
+  textarea {
+    scroll-margin-block: 5rem;
+  }
+}
+
 /* Lock the page behind an open dialog, keeping the scrollbar space so nothing shifts */
 html:has(dialog[open]) {
   overflow: hidden;

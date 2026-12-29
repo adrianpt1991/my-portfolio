@@ -1,4 +1,4 @@
-<section id="contact" class="relative scroll-mt-4 md:scroll-mt-8 lg:min-h-svh text-white px-6 py-16 flex flex-col items-center text-center bg-navy">
+<section id="contact" class="relative scroll-mt-4 md:scroll-mt-8 lg:min-h-svh text-white px-6 py-16 flex flex-col items-center text-center bg-navy [--focus:white]">
     <!-- Section content -->
     <div class="w-full flex-1 flex flex-col container mx-auto">
         <!-- Section title -->
@@ -13,15 +13,15 @@
                 <h3 class="text-card font-bold">Let’s work together</h3>
                 <span class="font-mono text-lead text-left max-w-md">
                     &lt;I’m interested in freelance opportunities. 
-                    However, if you have other request or question, 
+                    However, if you have any other request or question, 
                     don’t hesitate to contact me./&gt;
                 </span>
                 <!-- Icons -->
                 <div class="flex items-center gap-5">
-                    <a href="https://linkedin.com/in/adrian-pelaez" target="_blank" class="size-11 -m-2.5 flex items-center justify-center">
+                    <a href="https://linkedin.com/in/adrian-pelaez" target="_blank" rel="noopener" class="size-11 -m-2.5 flex items-center justify-center">
                         <img ngSrc="assets/images/linkedin.svg" width="24" height="24" alt="LinkedIn" />
                     </a>
-                    <a href="https://github.com/adrianpt1991" target="_blank" class="size-11 -m-2.5 flex items-center justify-center">
+                    <a href="https://github.com/adrianpt1991" target="_blank" rel="noopener" class="size-11 -m-2.5 flex items-center justify-center">
                         <img ngSrc="assets/images/github.svg" width="24" height="24" alt="GitHub" />
                     </a>
                 </div>
@@ -34,16 +34,17 @@
                     <input
                         id="name"
                         type="text"
+                        required
                         autocomplete="name"
                         placeholder="Name *"
-                        class="w-full rounded-full bg-section text-navy placeholder:text-navy/80 px-6 py-3 outline-none
-                                focus:ring-2 focus:ring-white/60"
+                        class="w-full rounded-full bg-section text-navy placeholder:text-navy/80 px-6 py-3"
                         [value]="form.value.name"
                         (input)="onNameInput($event)"
                         [attr.aria-invalid]="form.controls['name'].invalid && form.controls['name'].touched"
+                        [attr.aria-describedby]="form.controls['name'].invalid && form.controls['name'].touched ? 'name-error' : null"
                     />
                     @if (form.controls['name'].errors && form.controls['name'].touched) {
-                        <p class="mt-2 text-label text-white text-left">Please enter your name (min 2 chars).</p>
+                        <p id="name-error" class="mt-2 text-label text-white text-left">Please enter your name (min 2 chars).</p>
                     }
                 </div>
 
@@ -53,16 +54,17 @@
                     <input
                         id="email"
                         type="email"
+                        required
                         autocomplete="email"
                         placeholder="Email *"
-                        class="w-full rounded-full bg-section text-navy placeholder:text-navy/80 px-6 py-3 outline-none
-                                focus:ring-2 focus:ring-white/60"
+                        class="w-full rounded-full bg-section text-navy placeholder:text-navy/80 px-6 py-3"
                         [value]="form.value.email"
                         (input)="onEmailInput($event)"
                         [attr.aria-invalid]="form.controls['email'].invalid && form.controls['email'].touched"
+                        [attr.aria-describedby]="form.controls['email'].invalid && form.controls['email'].touched ? 'email-error' : null"
                     />
                     @if (form.controls['email'].errors && form.controls['email'].touched) {
-                        <p class="mt-2 text-label text-white text-left">Please enter a valid email.</p>
+                        <p id="email-error" class="mt-2 text-label text-white text-left">Please enter a valid email.</p>
                     }
                 </div>
 
@@ -73,8 +75,7 @@
                         id="message"
                         rows="6"
                         placeholder="Type your message here"
-                        class="w-full rounded-[28px] bg-section text-navy placeholder:text-navy/80 px-6 py-4 outline-none
-                                focus:ring-2 focus:ring-white/60"
+                        class="w-full rounded-[28px] bg-section text-navy placeholder:text-navy/80 px-6 py-4"
                         [value]="form.value.message"
                         (input)="onMessageInput($event)"
                     ></textarea>
@@ -95,16 +96,19 @@
                     </button>
                 </div>
 
-                <!-- Status -->
-                @if (sent() === 'ok') {
-                    <p class="text-white mt-2">Thanks! Your message has been sent.</p>
-                }
-                @if (sent() === 'fail') {
-                    <p class="text-white mt-2">Sorry, something went wrong. Please try again.</p>
-                }
+                <!-- Status: always in the page, so screen readers announce the message when it appears.
+                     The negative margin cancels the form gap while it is empty -->
+                <div role="status" class="-mt-4 lg:-mt-8">
+                    @if (sent() === 'ok') {
+                        <p class="text-white mt-6 lg:mt-10">Thanks! Your message has been sent.</p>
+                    }
+                    @if (sent() === 'fail') {
+                        <p class="text-white mt-6 lg:mt-10">Sorry, something went wrong. Please try again.</p>
+                    }
+                </div>
             </form>
         </div>
     </div>
     <!-- Group circles -->
-    <img class="absolute bottom-4 left-6 w-20 md:bottom-8 md:left-8 md:w-[122px]" width="122" height="115" ngSrc="assets/images/group-elipse-3.webp" loading="lazy" alt="Group Elipse 3" />
+    <img class="absolute bottom-4 left-6 w-20 md:bottom-8 md:left-8 md:w-[122px]" width="122" height="115" ngSrc="assets/images/group-elipse-3.webp" loading="lazy" alt="" />
 </section>

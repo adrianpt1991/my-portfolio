@@ -1,10 +1,10 @@
-<header class="bg-shape w-full fixed top-0 z-50 shadow-sm" (keydown.escape)="closeMenu()">
+<header class="bg-shape w-full fixed top-0 z-50 shadow-sm" (keydown.escape)="closeMenu()" (focusout)="onFocusOut($event)">
     <div class="container mx-auto flex items-center justify-between px-4 py-3">
         
         <!-- Burger button. Negative margins keep the bar height while the touch area is 44px -->
         <button #menuButton type="button" (click)="menuOpen.set(!menuOpen())" aria-label="Main menu" aria-controls="mobile-menu" [attr.aria-expanded]="menuOpen()"
             class="md:hidden size-11 -my-2.5 -ms-2.5 flex items-center justify-center rounded-lg text-muted cursor-pointer
-                focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-navy">
+                focus-visible:-outline-offset-3">
             <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" [attr.d]="menuOpen() ? 'M6 6l12 12M18 6L6 18' : 'M4 6h16M4 12h16M4 18h16'" />
             </svg>
@@ -13,7 +13,7 @@
         <!-- Nav links (desktop) -->
         <nav class="hidden md:flex -my-2 text-label text-muted font-medium ms-auto pe-5">
             @for (link of links; track link.id) {
-            <a [href]="'#' + link.id" class="flex items-center min-h-11 px-3 hover:text-navy" [class.active-link]="isActive(link.id)">{{ link.label }}</a>
+            <a [href]="'#' + link.id" class="flex items-center min-h-11 px-3 hover:text-navy" [class.active-link]="isActive(link.id)" [attr.aria-current]="isActive(link.id) ? 'location' : null">{{ link.label }}</a>
             }
         </nav>
 
@@ -23,10 +23,10 @@
                 CONTACT ME
             </a>
             <div class="border-s border-section h-8 flex items-center gap-5 px-4">
-                <a href="https://linkedin.com/in/adrian-pelaez" target="_blank" class="size-11 -m-2.5 flex items-center justify-center">
+                <a href="https://linkedin.com/in/adrian-pelaez" target="_blank" rel="noopener" class="size-11 -m-2.5 flex items-center justify-center">
                     <img class="brightness-40" ngSrc="assets/images/linkedin.svg" width="24" height="24" alt="LinkedIn" />
                 </a>
-                <a href="https://github.com/adrianpt1991" target="_blank" class="size-11 -m-2.5 flex items-center justify-center">
+                <a href="https://github.com/adrianpt1991" target="_blank" rel="noopener" class="size-11 -m-2.5 flex items-center justify-center">
                     <img class="brightness-40" ngSrc="assets/images/github.svg" width="24" height="24" alt="GitHub" />
                 </a>
             </div>
@@ -38,7 +38,7 @@
         <div id="mobile-menu" class="md:hidden container mx-auto px-4 pb-4 max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain">
             <nav class="grid sm:grid-cols-2 gap-x-6 text-body text-muted font-medium">
                 @for (link of links; track link.id) {
-                <a [href]="'#' + link.id" class="flex items-center min-h-12" [class.active-link]="isActive(link.id)" (click)="menuOpen.set(false)">{{ link.label }}</a>
+                <a [href]="'#' + link.id" class="flex items-center min-h-12" [class.active-link]="isActive(link.id)" [attr.aria-current]="isActive(link.id) ? 'location' : null" (click)="menuOpen.set(false)">{{ link.label }}</a>
                 }
             </nav>
             <div class="mt-2 flex items-center justify-between gap-4">
@@ -46,10 +46,10 @@
                     CONTACT ME
                 </a>
                 <div class="flex items-center gap-1 -me-2.5">
-                    <a href="https://linkedin.com/in/adrian-pelaez" target="_blank" class="size-11 flex items-center justify-center">
+                    <a href="https://linkedin.com/in/adrian-pelaez" target="_blank" rel="noopener" class="size-11 flex items-center justify-center">
                         <img class="brightness-40" ngSrc="assets/images/linkedin.svg" width="24" height="24" alt="LinkedIn" />
                     </a>
-                    <a href="https://github.com/adrianpt1991" target="_blank" class="size-11 flex items-center justify-center">
+                    <a href="https://github.com/adrianpt1991" target="_blank" rel="noopener" class="size-11 flex items-center justify-center">
                         <img class="brightness-40" ngSrc="assets/images/github.svg" width="24" height="24" alt="GitHub" />
                     </a>
                 </div>

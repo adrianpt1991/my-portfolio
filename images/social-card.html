@@ -1,0 +1,56 @@
+<!doctype html>
+<!--
+  Source of src/assets/images/social-card.jpg, the image shown when the site is shared.
+  To change it, edit this file and take a 1200x630 screenshot of it as JPEG. It needs node_modules for the fonts.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Social card</title>
+  <style>
+    @font-face {
+      font-family: "Outfit";
+      font-weight: 100 900;
+      src: url("../node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+    }
+    body {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      margin: 0;
+      overflow: hidden;
+      background: #00002e;
+      color: white;
+      font-family: "Outfit", sans-serif;
+    }
+    .text {
+      position: absolute;
+      inset: 0 auto 0 72px;
+      width: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+    h1, p { margin: 0; }
+    h1 { font-size: 88px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+    h2 { margin: 0; font-size: 42px; font-weight: 500; line-height: 1.2; color: #a3b1cc; text-wrap: balance; }
+    p { font-family: "JetBrains Mono", monospace; font-size: 22px; line-height: 1.5; max-width: 460px; }
+    img { position: absolute; right: 0; bottom: 0; }
+  </style>
+</head>
+<body>
+  <img src="../src/assets/images/group-elipse.webp" alt="" style="left: 40px; top: 36px; right: auto; bottom: auto" width="104">
+  <img src="../src/assets/images/ellipse.webp" alt="" width="640" height="449">
+  <img src="profile.webp" alt="" width="622" height="604">
+  <div class="text">
+    <h1>Adrian Pelaez</h1>
+    <h2>Front End Engineer &amp; Angular Expert</h2>
+    <p>&lt;Clean, modern and scalable code with a focus on performance./&gt;</p>
+  </div>
+</body>
+</html>

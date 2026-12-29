@@ -59,4 +59,20 @@ describe('App', () => {
       history.replaceState(null, '', url);
     }
   });
+
+  it('should go back to the last position when the page reloads', async () => {
+    spyOn(performance, 'getEntriesByType').and.returnValue([{ type: 'reload' } as PerformanceNavigationTiming]);
+    sessionStorage.setItem('my-portfolio-scroll', '700');
+    const fixture = TestBed.createComponent(App);
+    document.body.appendChild(fixture.nativeElement);
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    await fixture.whenStable();
+    expect(scrollY).toBe(700);
+
+    scrollTo({ top: 900, behavior: 'instant' });
+    dispatchEvent(new Event('pagehide'));
+    expect(sessionStorage.getItem('my-portfolio-scroll')).toBe('900');
+    sessionStorage.removeItem('my-portfolio-scroll');
+  });
 });

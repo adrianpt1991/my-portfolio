@@ -7,7 +7,6 @@ import { Reveal } from '../../shared/reveal';
   selector: 'app-contact',
   imports: [NgOptimizedImage, ReactiveFormsModule, Reveal],
   templateUrl: './contact.html',
-  styleUrl: './contact.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Contact implements OnInit {
