@@ -46,23 +46,25 @@ describe('Projects', () => {
     buttonWith('Frontend').click();
     await fixture.whenStable();
     expect(buttonWith('Frontend').getAttribute('aria-pressed')).toBe('true');
-    expect(element.querySelectorAll('article').length).toBe(2);
-    expect(element.querySelector('[aria-live]')?.textContent?.trim()).toBe('2 projects');
+    const count = PROJECTS.filter((p) => p.category === 'frontend').length;
+    expect(element.querySelectorAll('article').length).toBe(count);
+    expect(element.querySelector('[aria-live]')?.textContent?.trim()).toBe(`${count} projects`);
   });
 
   it('should show nine projects first, then all of them and back', async () => {
     const cards = () => Array.from(element.querySelectorAll('article')).map((a) => a.textContent);
     const initial = cards();
+    const showMore = `Show ${PROJECTS.length - 9} more`;
     expect(initial.length).toBe(9);
 
-    buttonWith('Show 4 more').click();
+    buttonWith(showMore).click();
     await fixture.whenStable();
     expect(element.querySelectorAll('article').length).toBe(PROJECTS.length);
 
     buttonWith('Show less').click();
     await fixture.whenStable();
     expect(cards()).toEqual(initial);
-    expect(buttonWith('Show 4 more')).toBeDefined();
+    expect(buttonWith(showMore)).toBeDefined();
   });
 
   it('should only offer more projects when the filter has them', async () => {
