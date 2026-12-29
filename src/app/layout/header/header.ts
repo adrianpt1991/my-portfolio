@@ -22,16 +22,12 @@ export class Header {
       if (!this.obs) {
         this.obs = new IntersectionObserver(
           (entries) => {
-            let top: IntersectionObserverEntry | undefined;
-            for (const e of entries) {
-              if (!e.isIntersecting) continue;
-              if (!top || e.intersectionRatio > top.intersectionRatio) top = e;
-            }
-            if (top) this.activeSection.set(top.target.id as any);
+            const current = entries.find((e) => e.isIntersecting);
+            if (current) this.activeSection.set(current.target.id as any);
           },
           {
-            threshold: [0.45],                 // 45% of the section visible
-            rootMargin: '-64px 0px 0px 0px',  
+            // The active section is the one crossing the middle of the screen, whatever its height
+            rootMargin: '-50% 0px -50% 0px',
           }
         );
 
