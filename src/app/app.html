@@ -2,7 +2,8 @@
 <app-header />
 <!-- hero section-->
 <app-hero />
-@defer (on viewport) {
+<!-- Loads right after the hero: the menu links need the sections in the page -->
+@defer (on immediate) {
     <!-- about section -->
     <app-about />
     <!-- services section -->
