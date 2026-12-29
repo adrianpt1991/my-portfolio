@@ -90,6 +90,12 @@ export class Header {
     this.menuButton().nativeElement.focus();
   }
 
+  /** Closes the menu when the keyboard moves on to the page, because it covers part of it. */
+  onFocusOut(event: FocusEvent) {
+    const next = event.relatedTarget as Node | null;
+    if (next && !(event.currentTarget as HTMLElement).contains(next)) this.menuOpen.set(false);
+  }
+
   isActive(id: string) {
     return this.activeSection() === id;
   }

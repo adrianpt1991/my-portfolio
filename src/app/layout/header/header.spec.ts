@@ -49,4 +49,15 @@ describe('Header', () => {
     await fixture.whenStable();
     expect(menu()).toBeNull();
   });
+
+  it('should close the menu when the focus leaves the header', async () => {
+    const link = menu()!.querySelector('a')!;
+    link.dispatchEvent(new FocusEvent('focusout', { relatedTarget: button, bubbles: true }));
+    await fixture.whenStable();
+    expect(menu()).not.toBeNull();
+
+    link.dispatchEvent(new FocusEvent('focusout', { relatedTarget: document.body, bubbles: true }));
+    await fixture.whenStable();
+    expect(menu()).toBeNull();
+  });
 });
