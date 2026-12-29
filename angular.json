@@ -48,6 +48,11 @@
           "configurations": {
             "production": {
               "baseHref": "/my-portfolio/",
+              "optimization": {
+                "styles": {
+                  "inlineCritical": false
+                }
+              },
               "budgets": [
                 {
                   "type": "initial",
