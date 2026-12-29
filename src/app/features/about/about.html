@@ -1,4 +1,4 @@
-<section id="about" class="relative lg:min-h-dvh text-white px-6 py-16 flex flex-col items-center text-center bg-navy">
+<section id="about" class="relative overflow-hidden lg:min-h-svh text-white px-6 py-16 flex flex-col items-center text-center bg-navy">
     <!-- Section content -->
     <div class="w-full flex-1 flex flex-col container mx-auto">
         <!-- Section title -->
@@ -6,12 +6,12 @@
             <span class="flex-1 border-b border-white"></span>
             <h2 class="shrink-0 text-title">/about-me</h2>
         </div>
-        <div class="flex gap-4 w-full flex-1 items-center justify-center flex-col lg:flex-row">
+        <div class="flex gap-8 lg:gap-4 w-full flex-1 items-center justify-center flex-col lg:flex-row py-5">
             <div class="w-full lg:w-1/2 flex flex-col items-center justify-center gap-4">
                 <!-- Section subtitle -->
                 <h3 class="text-card font-bold">#skills & tools</h3>
                 <!-- Skills -->
-                <div class="grid grid-cols-2 gap-8">
+                <div class="grid grid-cols-2 gap-4 sm:gap-8">
                     <!-- Programming -->
                     <div class="flex flex-col border border-white">
                         <span class="px-4 py-2 border-b border-white text-body font-medium">Programming</span>
@@ -30,7 +30,7 @@
                         </div>
                     </div>
                     <!-- Others -->
-                    <div class="flex flex-col border border-white col-span-2 mx-16">
+                    <div class="flex flex-col border border-white col-span-2 sm:mx-16">
                         <span class="px-4 py-2 border-b border-white text-body font-medium">Others</span>
                         <div class="flex flex-col pt-4 text-body text-left items-start px-4 py-2">
                             <span>Agile development/SCRUM</span>
@@ -71,21 +71,21 @@
                     complex problems efficiently./&gt;
                 </span>
                 <!-- Stats -->
-                <div class="flex flex-wrap w-full justify-between">
+                <div class="grid grid-cols-3 gap-2 sm:gap-4 w-full xl:grid-cols-[repeat(3,12rem)] xl:justify-between">
                     <!-- Projects -->
-                    <div class="flex flex-col bg-white text-navy rounded-lg p-1 lg:p-4 items-start lg:min-w-48">
+                    <div class="flex flex-col bg-white text-navy text-left rounded-lg p-2 sm:p-4 items-start">
                         <span class="text-card">100+</span>
-                        <span class="text-body">Projects completed</span>
+                        <span class="text-label sm:text-body">Projects completed</span>
                     </div>
                     <!-- Clients -->
-                    <div class="flex flex-col bg-white text-navy rounded-lg p-1 lg:p-4 items-start lg:min-w-48">
+                    <div class="flex flex-col bg-white text-navy text-left rounded-lg p-2 sm:p-4 items-start">
                         <span class="text-card">8+</span>
-                        <span class="text-body">Years experience</span>
+                        <span class="text-label sm:text-body">Years experience</span>
                     </div>
                     <!-- Design -->
-                    <div class="flex flex-col bg-white text-navy rounded-lg p-1 lg:p-4 items-start lg:min-w-48">
+                    <div class="flex flex-col bg-white text-navy text-left rounded-lg p-2 sm:p-4 items-start">
                         <span class="text-card">80%</span>
-                        <span class="text-body">Design project</span>
+                        <span class="text-label sm:text-body">Design project</span>
                     </div>
                 </div>
                 <!-- Download CV -->
@@ -95,7 +95,7 @@
             </div>
         </div>
     </div>
-    <!-- Elipse shapes -->
-    <img class="absolute top-0 left-0 hidden lg:block" width="60" height="250" ngSrc="assets/images/elipse-left.webp" loading="lazy" alt="Elipse left" />
-    <img class="absolute bottom-32 right-0 hidden lg:block" width="50" height="225" ngSrc="assets/images/elipse-right.webp" loading="lazy" alt="Elipse right" />
+    <!-- Elipse shapes: they slide out of the screen when the side margins shrink -->
+    <img class="absolute top-0 left-[min(0px,calc(50vw-45rem))] hidden lg:block" width="60" height="333" ngSrc="assets/images/elipse-left.webp" loading="lazy" alt="Elipse left" />
+    <img class="absolute bottom-32 right-[min(0px,calc(50vw-45rem))] hidden lg:block" width="50" height="227" ngSrc="assets/images/elipse-right.webp" loading="lazy" alt="Elipse right" />
 </section>
