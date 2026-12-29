@@ -22,6 +22,11 @@ export class Header {
   private destroyRef = inject(DestroyRef);
   private obs?: IntersectionObserver;
   private observed = new Set<Element>(); // avoid double-observing
+  /**
+   * The browser looks for the section in the URL before @defer adds it, so a new visit has to go there by hand.
+   * When reloading or going back, the browser restores the last position instead.
+   */
+  private isNewVisit = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type === 'navigate';
 
   constructor() {
     // Runs after *every* render; perfect for picking up @defer’ed content as it appears.
@@ -48,15 +53,9 @@ export class Header {
         if (!this.observed.has(s)) {
           this.obs!.observe(s);
           this.observed.add(s);
+          if (this.isNewVisit && s.id === location.hash.slice(1) && scrollY === 0) s.scrollIntoView({ behavior: 'instant' });
         }
       });
-
-      // Honor current hash once, when sections exist
-      if (location.hash) {
-        const id = location.hash.slice(1);
-        const el = document.getElementById(id);
-        if (el) this.activeSection.set(id as any);
-      }
     });
   }
 

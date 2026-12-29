@@ -1,13 +1,13 @@
-<section id="experience" class="relative lg:min-h-svh text-white px-6 py-16 flex flex-col items-center text-center bg-navy">
+<section id="experience" class="relative scroll-mt-4 md:scroll-mt-8 lg:min-h-svh text-white px-6 py-16 flex flex-col items-center text-center bg-navy">
     <!-- Section content -->
     <div class="w-full flex-1 flex flex-col container mx-auto">
         <!-- Section title -->
-        <div class="flex items-center gap-4">
+        <div appReveal class="flex items-center gap-4">
             <span class="flex-1 border-b border-white"></span>
             <h2 class="shrink-0 text-title">/experience</h2>
         </div>
         <!-- Tab buttons -->
-        <div class="relative z-10 flex justify-center mt-10">
+        <div appReveal class="relative z-10 flex justify-center mt-10">
             <div class="flex text-body -mb-8">
                 <button
                     class="cursor-pointer px-6 sm:px-8 py-6 shadow-[0_4px_4px_rgba(0,0,0,0.25)] border border-white rounded-s-full font-semibold transition-colors duration-300"
@@ -27,7 +27,7 @@
         </div>
 
         <!-- Tab Content Wrapper -->
-        <div class="rounded-xl bg-card-light min-h-[300px] px-6 pb-4 pt-12 lg:px-12   shadow-lg">
+        <div appReveal class="rounded-xl bg-card-light min-h-[300px] px-6 pb-4 pt-12 lg:px-12   shadow-lg">
             @if (selectedTab() === 'education') {
                 <!-- Future: Education content here -->
                 <div class="relative border-l-2 border-section pl-4 lg:pl-6">

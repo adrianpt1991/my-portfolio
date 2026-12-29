@@ -1,22 +1,22 @@
-<section id="services" class="relative lg:min-h-svh text-navy px-6 py-16 flex flex-col items-center text-center bg-shape">
+<section id="services" class="relative scroll-mt-4 md:scroll-mt-8 lg:min-h-svh text-navy px-6 py-16 flex flex-col items-center text-center bg-shape">
     <!-- Section content -->
     <div class="w-full flex-1 flex flex-col container mx-auto">
         <!-- Section title -->
-        <div class="flex items-center gap-4">
+        <div appReveal class="flex items-center gap-4">
             <h2 class="shrink-0 text-title">/services</h2>
             <span class="flex-1 border-b border-navy"></span>
         </div>
         <!-- Content -->
          <div class="flex flex-col gap-4 py-16 items-center">
             <!-- Description text -->
-            <span class="font-mono text-label text-center text-balance max-w-xl">
+            <span appReveal class="font-mono text-label text-center text-balance max-w-xl">
                 &lt;Passionate about building fast, accessible, and scalable web apps. 
                 I specialize in turning complex problems into elegant UI solutions./&gt;
             </span>
             <!-- Service cards -->
             <div class="grid md:grid-cols-3 gap-6 lg:gap-8 w-full max-w-5xl py-8">
                 <!-- Service 1 -->
-                <div class="flex flex-col sm:max-md:flex-row gap-4 sm:max-md:gap-6 p-6 lg:p-8 rounded-2xl bg-white shadow-[0_4px_4px_rgba(0,0,0,0.25)] items-start text-left">
+                <div appReveal class="flex flex-col sm:max-md:flex-row gap-4 sm:max-md:gap-6 p-6 lg:p-8 rounded-2xl bg-white shadow-[0_4px_4px_rgba(0,0,0,0.25)] items-start text-left">
                     <!-- Icon -->
                     <div class="flex items-center justify-center bg-shape rounded-2xl shadow-[4px_4px_4px_rgba(159,176,206,0.25)] p-4 mb-4 sm:max-md:mb-0 shrink-0">
                         <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -30,7 +30,7 @@
                     </div>
                 </div>
                 <!-- Service 2 -->
-                <div class="flex flex-col sm:max-md:flex-row gap-4 sm:max-md:gap-6 p-6 lg:p-8 rounded-2xl bg-white shadow-[0_4px_4px_rgba(0,0,0,0.25)] items-start text-left">
+                <div appReveal [revealDelay]="80" class="flex flex-col sm:max-md:flex-row gap-4 sm:max-md:gap-6 p-6 lg:p-8 rounded-2xl bg-white shadow-[0_4px_4px_rgba(0,0,0,0.25)] items-start text-left">
                     <!-- Icon -->
                     <div class="flex items-center justify-center bg-shape rounded-2xl shadow-[4px_4px_4px_rgba(159,176,206,0.25)] p-4 mb-4 sm:max-md:mb-0 shrink-0">
                         <svg width="60" height="60" viewBox="0 0 60 61" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -48,7 +48,7 @@
                     </div>
                 </div>
                 <!-- Service 3 -->
-                <div class="flex flex-col sm:max-md:flex-row gap-4 sm:max-md:gap-6 p-6 lg:p-8 rounded-2xl bg-white shadow-[0_4px_4px_rgba(0,0,0,0.25)] items-start text-left">
+                <div appReveal [revealDelay]="160" class="flex flex-col sm:max-md:flex-row gap-4 sm:max-md:gap-6 p-6 lg:p-8 rounded-2xl bg-white shadow-[0_4px_4px_rgba(0,0,0,0.25)] items-start text-left">
                     <!-- Icon -->
                     <div class="flex items-center justify-center bg-shape rounded-2xl shadow-[4px_4px_4px_rgba(159,176,206,0.25)] p-4 mb-4 sm:max-md:mb-0 shrink-0">
                         <svg width="60" height="60" viewBox="0 0 60 75" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -63,7 +63,7 @@
                 </div>
             </div>
             <!-- Contact button -->
-            <a href="#contact" class="mt-0 lg:mt-4 w-fit px-6 py-3 rounded-full bg-navy text-white font-semibold hover:bg-card-dark transition">
+            <a appReveal href="#contact" class="mt-0 lg:mt-4 w-fit px-6 py-3 rounded-full bg-navy text-white font-semibold hover:bg-card-dark transition">
                 CONTACT ME
             </a>
          </div>
