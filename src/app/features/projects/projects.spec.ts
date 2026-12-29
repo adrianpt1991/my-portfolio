@@ -81,9 +81,28 @@ describe('Projects', () => {
     expect(Array.from(dialog.querySelectorAll('dt')).map((dt) => dt.textContent)).toEqual(['Problem', 'My role', 'Solution', 'Result']);
 
     const closed = new Promise((resolve) => dialog.addEventListener('close', resolve));
-    dialog.close();
+    dialog.querySelector<HTMLButtonElement>('button[aria-label="Close case study"]')!.click();
     await closed;
+    expect(dialog.open).toBeFalse();
     expect(document.activeElement).toBe(card);
+  });
+
+  it('should fade the case study out before closing it with Escape', async () => {
+    document.body.appendChild(element);
+    buttonWith('ZIWO AI Suite').click();
+    await fixture.whenStable();
+    const dialog = element.querySelector('dialog')!;
+    const closed = new Promise((resolve) => dialog.addEventListener('close', resolve));
+    const cancel = new Event('cancel', { cancelable: true });
+    dialog.dispatchEvent(cancel);
+    await fixture.whenStable();
+    expect(cancel.defaultPrevented).toBeTrue();
+    expect(dialog.open).toBeTrue();
+    expect(dialog.classList).toContain('closing');
+    await closed;
+    await fixture.whenStable();
+    expect(dialog.open).toBeFalse();
+    expect(dialog.classList).not.toContain('closing');
   });
 
   it('should leave out the parts a case study does not have', async () => {

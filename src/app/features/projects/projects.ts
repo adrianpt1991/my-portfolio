@@ -1,8 +1,11 @@
 import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
+import { riseIn } from '../../shared/motion';
 import { Reveal } from '../../shared/reveal';
 import { CATEGORIES, Project, PROJECTS, ProjectCategory } from './projects.data';
 
 const PAGE_SIZE = 9;
+/** Quicker than the reveal on scroll, because it answers a click. */
+const CARDS_IN = { distance: 12, duration: 300 };
 
 export interface ProjectCard {
   project: Project;
@@ -34,6 +37,7 @@ export function toColumns(projects: Project[], count: number): ProjectCard[][] {
 export class Projects {
   private injector = inject(Injector);
   private dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+  private cards = viewChild.required<ElementRef<HTMLElement>>('cards');
 
   readonly categories = CATEGORIES;
   readonly filter = signal<ProjectCategory | 'all'>('all');
@@ -50,6 +54,8 @@ export class Projects {
   readonly columns = computed(() => toColumns(this.visible(), this.columnCount()));
 
   readonly selected = signal<Project | null>(null);
+  /** True while the case study fades out. */
+  readonly closing = signal(false);
   readonly caseStudyBlocks = computed(() => {
     const study = this.selected()?.caseStudy;
     if (!study) return [];
@@ -77,15 +83,23 @@ export class Projects {
   }
 
   setFilter(filter: ProjectCategory | 'all') {
+    const changed = filter !== this.filter();
     this.filter.set(filter);
     this.showAll.set(false);
+    if (changed) afterNextRender(() => riseIn(this.cards().nativeElement, CARDS_IN), { injector: this.injector });
   }
 
   showMore() {
-    const firstNew = this.filtered()[PAGE_SIZE];
+    const added = this.filtered().slice(PAGE_SIZE);
     this.showAll.set(true);
-    // The button moves below the new cards, so move the focus to the first one
-    afterNextRender(() => this.focusCard(firstNew.id), { injector: this.injector });
+    afterNextRender(() => {
+      // The button moves below the new cards, so move the focus to the first one
+      this.focusCard(added[0].id);
+      for (const { id } of added) {
+        const card = this.cardControl(id)?.closest('article');
+        if (card) riseIn(card, CARDS_IN);
+      }
+    }, { injector: this.injector });
   }
 
   showLess(button: HTMLElement) {
@@ -102,16 +116,35 @@ export class Projects {
 
   onDialogClick(event: MouseEvent) {
     const dialog = this.dialog().nativeElement;
-    if (this.pressedBackdrop && event.target === dialog) dialog.close();
+    if (this.pressedBackdrop && event.target === dialog) this.closeCaseStudy();
+  }
+
+  closeCaseStudy(event?: Event) {
+    // Escape closes the dialog at once, before it can fade out
+    event?.preventDefault();
+    if (this.closing()) return;
+    this.closing.set(true);
+    afterNextRender(async () => {
+      const dialog = this.dialog().nativeElement;
+      // There are no animations to wait for with reduced motion
+      await Promise.allSettled(dialog.getAnimations({ subtree: true }).map((animation) => animation.finished));
+      dialog.close();
+    }, { injector: this.injector });
   }
 
   onDialogClose() {
+    this.closing.set(false);
     // Browsers restore the focus too, except Safari, which does not focus buttons on click
     const project = this.selected();
     if (project) this.focusCard(project.id);
   }
 
   private focusCard(id: string) {
-    document.getElementById(`project-${id}`)?.focus({ preventScroll: true });
+    this.cardControl(id)?.focus({ preventScroll: true });
+  }
+
+  /** The button or link that covers the card. */
+  private cardControl(id: string) {
+    return document.getElementById(`project-${id}`);
   }
 }

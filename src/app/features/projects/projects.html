@@ -35,7 +35,7 @@
         </div>
 
         <!-- Cards -->
-        <div class="flex items-start gap-6">
+        <div #cards class="flex items-start gap-6">
             @for (column of columns(); track $index; let columnIndex = $index) {
             <div class="flex-1 min-w-0 flex flex-col gap-6">
                 @for (card of column; track card.project.id) {
@@ -108,14 +108,14 @@
     </div>
 
     <!-- Case study -->
-    <dialog #dialog aria-labelledby="case-study-title" (close)="onDialogClose()"
+    <dialog #dialog aria-labelledby="case-study-title" [class.closing]="closing()" (close)="onDialogClose()" (cancel)="closeCaseStudy($event)"
         (pointerdown)="pressedBackdrop = $event.target === dialog" (click)="onDialogClick($event)"
         class="m-auto w-[min(780px,calc(100%-32px))] sm:w-[min(780px,calc(100%-48px))] max-w-none max-h-none overflow-hidden rounded-[22px] bg-surface text-navy text-left backdrop:bg-navy/62">
         @if (selected(); as project) {
         <div class="max-h-[calc(100dvh-48px)] overflow-y-auto overscroll-contain p-6 sm:p-10 flex flex-col gap-5">
             <div class="flex items-center justify-between gap-4">
                 <span class="font-mono text-tag text-muted">{{ project.tag }}</span>
-                <button type="button" autofocus aria-label="Close case study" (click)="dialog.close()"
+                <button type="button" autofocus aria-label="Close case study" (click)="closeCaseStudy()"
                     class="size-11 shrink-0 flex items-center justify-center rounded-full bg-card-light cursor-pointer hover:bg-section/60
                         focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-navy">
                     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
