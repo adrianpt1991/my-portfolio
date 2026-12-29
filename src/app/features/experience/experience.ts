@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
+import { Reveal } from '../../shared/reveal';
 
 @Component({
   selector: 'app-experience',
-  imports: [],
+  imports: [Reveal],
   templateUrl: './experience.html',
   styleUrl: './experience.css'
 })

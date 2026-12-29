@@ -1,4 +1,5 @@
 import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
+import { Reveal } from '../../shared/reveal';
 import { CATEGORIES, Project, PROJECTS, ProjectCategory } from './projects.data';
 
 const PAGE_SIZE = 9;
@@ -26,7 +27,7 @@ export function toColumns(projects: Project[], count: number): ProjectCard[][] {
 
 @Component({
   selector: 'app-projects',
-  imports: [],
+  imports: [Reveal],
   templateUrl: './projects.html',
   styleUrl: './projects.css'
 })

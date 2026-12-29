@@ -2,18 +2,18 @@
     <!-- Section content -->
     <div class="w-full flex-1 flex flex-col container mx-auto">
         <!-- Section title -->
-        <div class="flex items-center gap-4">
+        <div appReveal class="flex items-center gap-4">
             <span class="flex-1 border-b border-white"></span>
             <h2 class="shrink-0 text-title">/about-me</h2>
         </div>
         <div class="flex gap-8 lg:gap-4 w-full flex-1 items-center justify-center flex-col lg:flex-row py-5">
             <div class="w-full lg:w-1/2 flex flex-col items-center justify-center gap-4">
                 <!-- Section subtitle -->
-                <h3 class="text-card font-bold">#skills & tools</h3>
+                <h3 appReveal class="text-card font-bold">#skills & tools</h3>
                 <!-- Skills -->
                 <div class="grid grid-cols-2 gap-4 sm:gap-8">
                     <!-- Programming -->
-                    <div class="flex flex-col border border-white">
+                    <div appReveal class="flex flex-col border border-white">
                         <span class="px-4 py-2 border-b border-white text-body font-medium">Programming</span>
                         <div class="flex flex-col pt-4 text-body items-start px-4 py-2">
                             <span>Angular</span>
@@ -23,14 +23,14 @@
                         </div>
                     </div>
                     <!-- Tools -->
-                    <div class="flex flex-col border border-white">
+                    <div appReveal [revealDelay]="80" class="flex flex-col border border-white">
                         <span class="px-4 py-2 border-b border-white text-body font-medium">Tools</span>
                         <div class="flex flex-col pt-4 text-body items-start px-4 py-2">
                             <span>GitHub/GitLab</span>
                         </div>
                     </div>
                     <!-- Others -->
-                    <div class="flex flex-col border border-white col-span-2 sm:mx-16">
+                    <div appReveal class="flex flex-col border border-white col-span-2 sm:mx-16">
                         <span class="px-4 py-2 border-b border-white text-body font-medium">Others</span>
                         <div class="flex flex-col pt-4 text-body text-left items-start px-4 py-2">
                             <span>Agile development/SCRUM</span>
@@ -41,7 +41,7 @@
                         </div>
                     </div>
                     <!-- Languages -->
-                    <div class="flex flex-col border border-white">
+                    <div appReveal class="flex flex-col border border-white">
                         <span class="px-4 py-2 border-b border-white text-body font-medium">Languages</span>
                         <div class="flex flex-col pt-4 text-body items-start px-4 py-2 text-left">
                             <span>English (Professional Working)</span>
@@ -49,7 +49,7 @@
                         </div>
                     </div>
                     <!-- UI/Mockup -->
-                    <div class="flex flex-col border border-white">
+                    <div appReveal [revealDelay]="80" class="flex flex-col border border-white">
                         <span class="px-4 py-2 border-b border-white text-body font-medium">UI/Mockup</span>
                         <div class="flex flex-col pt-4 text-body items-start px-4 py-2 text-left">
                             <span>TailwindCSS</span>
@@ -62,7 +62,7 @@
             </div>
             <div class="w-full lg:w-1/2 flex flex-col items-center justify-center gap-4">
                 <!-- About text -->
-                <span class="text-lead text-left">
+                <span appReveal class="text-lead text-left">
                     &lt;I’m Frontend Engineer with 8+ years of experience specializing in Angular, 
                     JavaScript/TypeScript, and Node.js. Solid background in modern UI frameworks 
                     (Bootstrap, Material UI, TailwindCSS), REST APIs, and DevOps tools (GitHub, GitLab, Azure DevOps). 
@@ -73,23 +73,23 @@
                 <!-- Stats -->
                 <div class="grid grid-cols-3 gap-2 sm:gap-4 w-full xl:grid-cols-[repeat(3,12rem)] xl:justify-between">
                     <!-- Projects -->
-                    <div class="flex flex-col bg-white text-navy text-left rounded-lg p-2 sm:p-4 items-start">
+                    <div appReveal class="flex flex-col bg-white text-navy text-left rounded-lg p-2 sm:p-4 items-start">
                         <span class="text-card">100+</span>
                         <span class="text-label sm:text-body">Projects completed</span>
                     </div>
                     <!-- Clients -->
-                    <div class="flex flex-col bg-white text-navy text-left rounded-lg p-2 sm:p-4 items-start">
+                    <div appReveal [revealDelay]="80" class="flex flex-col bg-white text-navy text-left rounded-lg p-2 sm:p-4 items-start">
                         <span class="text-card">8+</span>
                         <span class="text-label sm:text-body">Years experience</span>
                     </div>
                     <!-- Design -->
-                    <div class="flex flex-col bg-white text-navy text-left rounded-lg p-2 sm:p-4 items-start">
+                    <div appReveal [revealDelay]="160" class="flex flex-col bg-white text-navy text-left rounded-lg p-2 sm:p-4 items-start">
                         <span class="text-card">80%</span>
                         <span class="text-label sm:text-body">Design project</span>
                     </div>
                 </div>
                 <!-- Download CV -->
-                <a href="assets/files/adrian-cv.pdf" download class="mt-4 ms-auto w-fit border border-white px-6 py-3 rounded-full text-white font-semibold hover:bg-white hover:text-navy transition">
+                <a appReveal href="assets/files/adrian-cv.pdf" download class="mt-4 ms-auto w-fit border border-white px-6 py-3 rounded-full text-white font-semibold hover:bg-white hover:text-navy transition">
                     DOWNLOAD CV
                 </a>
             </div>

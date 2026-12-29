@@ -59,5 +59,6 @@ html:has(dialog[open]) {
 @media print {
   [appReveal] {
     opacity: 1 !important;
+    transition: none !important;
   }
 }
