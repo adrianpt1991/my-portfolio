@@ -34,7 +34,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'ziwo-ai-suite',
     category: 'ai',
-    tag: 'ZIWO · 2024–2026',
+    tag: 'ZIWO 2024–2026',
     title: 'ZIWO AI Suite',
     description:
       'A complete ecosystem of AI features built from scratch inside a cloud contact center platform: Agent Studio for building AI agents, an AI analytics dashboard, insights, scorecards, a knowledge base and AI agents that answer customers on WhatsApp. Used by 100+ companies.',
@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'interior-design-blog',
     category: 'side',
-    tag: 'Side project · 2025',
+    tag: 'Side project 2025',
     title: 'Interior Design Blog',
     description:
       'A Medium-style blog platform for an interior design creator with Instagram and YouTube audiences. Admin, editor and reader roles, comments and reactions.',
@@ -97,7 +97,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'portfolio',
     category: 'side',
-    tag: 'Side project · 2025',
+    tag: 'Side project 2025',
     title: 'Portfolio Website',
     description: 'A responsive portfolio website showcasing creative work and professional experience.',
     stack: ['Angular', 'TypeScript', 'Tailwind'],
@@ -106,7 +106,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'startblox',
     category: 'fullstack',
-    tag: 'NTSprint · 2020–2022',
+    tag: 'NTSprint 2020–2022',
     title: 'StartBlox',
     description:
       'A guided platform that helps entrepreneurs and small businesses start a company in the US, with progress-tracking dashboards and chat messaging. Customers across the US, Canada and Mexico.',
@@ -122,7 +122,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'versaterp',
     category: 'fullstack',
-    tag: 'Datazucar · 2019–2020',
+    tag: 'Datazucar 2019–2020',
     title: 'VERSATERP 3.0',
     description: 'Finance and People modules for an ERP used by 50+ companies.',
     stack: ['Django', 'DRF', 'ExtJS'],
