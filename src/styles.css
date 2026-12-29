@@ -44,3 +44,9 @@ body {
 html {
   @apply scroll-smooth;
 }
+
+/* Lock the page behind an open dialog, keeping the scrollbar space so nothing shifts */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}

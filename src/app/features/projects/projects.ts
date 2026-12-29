@@ -1,4 +1,4 @@
-import { afterNextRender, Component, computed, DestroyRef, inject, Injector, signal } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
 import { CATEGORIES, Project, PROJECTS, ProjectCategory } from './projects.data';
 
 const PAGE_SIZE = 9;
@@ -32,6 +32,7 @@ export function toColumns(projects: Project[], count: number): ProjectCard[][] {
 })
 export class Projects {
   private injector = inject(Injector);
+  private dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   readonly categories = CATEGORIES;
   readonly filter = signal<ProjectCategory | 'all'>('all');
@@ -45,6 +46,20 @@ export class Projects {
   readonly visible = computed(() => this.showAll() ? this.filtered() : this.filtered().slice(0, PAGE_SIZE));
   readonly hiddenCount = computed(() => this.filtered().length - this.visible().length);
   readonly columns = computed(() => toColumns(this.visible(), this.columnCount()));
+
+  readonly selected = signal<Project | null>(null);
+  readonly caseStudyBlocks = computed(() => {
+    const study = this.selected()?.caseStudy;
+    if (!study) return [];
+    return [
+      { label: 'Problem', text: study.problem },
+      { label: 'My role', text: study.role },
+      { label: 'Solution', text: study.solution },
+      { label: 'Result', text: study.result },
+    ].filter((block) => block.text);
+  });
+  /** True when the current press started outside the dialog, so selecting text never closes it. */
+  protected pressedBackdrop = false;
 
   constructor() {
     const three = matchMedia('(min-width: 1024px)');
@@ -69,6 +84,23 @@ export class Projects {
     this.showAll.set(true);
     // The button disappears, so move the focus to the first new card
     afterNextRender(() => this.focusCard(firstNew.id), { injector: this.injector });
+  }
+
+  openCaseStudy(project: Project) {
+    this.selected.set(project);
+    // Wait for the content, so the dialog opens with the focus on its close button
+    afterNextRender(() => this.dialog().nativeElement.showModal(), { injector: this.injector });
+  }
+
+  onDialogClick(event: MouseEvent) {
+    const dialog = this.dialog().nativeElement;
+    if (this.pressedBackdrop && event.target === dialog) dialog.close();
+  }
+
+  onDialogClose() {
+    // Browsers restore the focus too, except Safari, which does not focus buttons on click
+    const project = this.selected();
+    if (project) this.focusCard(project.id);
   }
 
   private focusCard(id: string) {
