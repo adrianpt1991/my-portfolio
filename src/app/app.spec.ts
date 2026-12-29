@@ -34,4 +34,29 @@ describe('App', () => {
     const ids = Array.from(compiled.querySelectorAll('section[id]')).map((section) => section.id);
     expect(ids).toEqual(['home', 'about', 'services', 'experience', 'projects', 'contact']);
   });
+
+  it('should land on the section in the URL and follow the scroll from there', async () => {
+    const url = location.href;
+    history.replaceState(null, '', '#projects');
+    const fixture = TestBed.createComponent(App);
+    const compiled = fixture.nativeElement as HTMLElement;
+    const active = () => compiled.querySelector('header .active-link')?.textContent?.trim();
+    const settle = async () => {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      await fixture.whenStable();
+    };
+    try {
+      document.body.appendChild(compiled);
+      fixture.detectChanges();
+      await settle();
+      expect(Math.abs(compiled.querySelector('#projects')!.getBoundingClientRect().top)).toBeLessThan(2);
+      expect(active()).toBe('#projects');
+
+      compiled.querySelector('#services')!.scrollIntoView({ behavior: 'instant' });
+      await settle();
+      expect(active()).toBe('#services');
+    } finally {
+      history.replaceState(null, '', url);
+    }
+  });
 });
