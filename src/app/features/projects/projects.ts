@@ -1,69 +1,77 @@
-import { NgOptimizedImage } from '@angular/common';
-import { Component } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, inject, Injector, signal } from '@angular/core';
+import { CATEGORIES, Project, PROJECTS, ProjectCategory } from './projects.data';
 
-export interface Project {
-  title: string;
-  description: string;
-  imageUrl?: string;
-  link?: string;
-  color?: string;
+const PAGE_SIZE = 9;
+
+export interface ProjectCard {
+  project: Project;
+  number: string;
+  dark: boolean;
+}
+
+/** Deals projects out row by row, so the first row reads 1, 2, 3 and tones always alternate. */
+export function toColumns(projects: Project[], count: number): ProjectCard[][] {
+  const columns: ProjectCard[][] = Array.from({ length: count }, () => []);
+  projects.forEach((project, i) => {
+    const column = i % count;
+    const row = Math.floor(i / count);
+    columns[column].push({
+      project,
+      number: String(PROJECTS.indexOf(project) + 1).padStart(2, '0'),
+      dark: (column + row) % 2 === 0,
+    });
+  });
+  return columns;
 }
 
 @Component({
   selector: 'app-projects',
-  imports: [NgOptimizedImage],
+  imports: [],
   templateUrl: './projects.html',
   styleUrl: './projects.css'
 })
 export class Projects {
-  projects: Project[] = [
-    {
-      title: 'ZIWO App',
-      description: 'Cloud Contact Center Solution in the MENA Region.',
-      color: 'var(--color-white)',
-      link: 'https://www.ziwo.io/'
-    },
-    {
-      title: 'Portfolio Website',
-      description: 'A responsive portfolio website showcasing creative work and professional experience.',
-      color: 'var(--color-navy)',
-      link: 'https://adrianpt1991.github.io/my-portfolio'
-    },
-    {
-      title: 'Task Management App',
-      description: 'A collaborative task management tool for teams to organize and track progress.',
-      color: 'var(--color-shape)',
-      link: 'https://adrianpt1991.github.io/task-manager'
-    },
-    {
-      title: 'E-commerce store',
-      description: 'E-commerce store for selling products.',
-      color: 'var(--color-white)',
-      link: 'https://www.hm.com.uy/'
-    },
-    {
-      title: 'E-commerce store',
-      description: 'E-commerce store for selling products.',
-      color: 'var(--color-white)',
-      link: 'https://betabel.com.uy/'
-    },
-    {
-      title: 'E-commerce store',
-      description: 'E-commerce store for selling products.',
-      color: 'var(--color-white)',
-      link: 'https://www.concesionario.mariniosport.com'
-    },
-  ];
+  private injector = inject(Injector);
 
-  get column1Projects() {
-    return this.projects.filter((_, i) => i % 3 === 0);
+  readonly categories = CATEGORIES;
+  readonly filter = signal<ProjectCategory | 'all'>('all');
+  readonly showAll = signal(false);
+  readonly columnCount = signal(1);
+
+  readonly filtered = computed(() => {
+    const filter = this.filter();
+    return PROJECTS.filter((p) => filter === 'all' || p.category === filter);
+  });
+  readonly visible = computed(() => this.showAll() ? this.filtered() : this.filtered().slice(0, PAGE_SIZE));
+  readonly hiddenCount = computed(() => this.filtered().length - this.visible().length);
+  readonly columns = computed(() => toColumns(this.visible(), this.columnCount()));
+
+  constructor() {
+    const three = matchMedia('(min-width: 1024px)');
+    const two = matchMedia('(min-width: 640px)');
+    const update = () => this.columnCount.set(three.matches ? 3 : two.matches ? 2 : 1);
+    update();
+    three.addEventListener('change', update);
+    two.addEventListener('change', update);
+    inject(DestroyRef).onDestroy(() => {
+      three.removeEventListener('change', update);
+      two.removeEventListener('change', update);
+    });
   }
 
-  get column2Projects() {
-    return this.projects.filter((_, i) => i % 3 === 1);
+  setFilter(filter: ProjectCategory | 'all') {
+    this.filter.set(filter);
+    this.showAll.set(false);
   }
 
-  get column3Projects() {
-    return this.projects.filter((_, i) => i % 3 === 2);
+  showMore() {
+    const firstNew = this.filtered()[PAGE_SIZE];
+    this.showAll.set(true);
+    // The button disappears, so move the focus to the first new card
+    afterNextRender(() => this.focusCard(firstNew.id), { injector: this.injector });
+  }
+
+  private focusCard(id: string) {
+    document.getElementById(`project-${id}`)?.focus({ preventScroll: true });
   }
 }

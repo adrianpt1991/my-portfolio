@@ -1,0 +1,60 @@
+import { provideZonelessChangeDetection } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Projects, toColumns } from './projects';
+import { PROJECTS } from './projects.data';
+
+describe('Projects', () => {
+  let fixture: ComponentFixture<Projects>;
+  let element: HTMLElement;
+
+  const buttonWith = (text: string) =>
+    Array.from(element.querySelectorAll('button')).find((b) => b.textContent?.includes(text))!;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Projects],
+      providers: [provideZonelessChangeDetection()]
+    }).compileComponents();
+    fixture = TestBed.createComponent(Projects);
+    element = fixture.nativeElement;
+    await fixture.whenStable();
+  });
+
+  it('should have unique ids and no placeholder content', () => {
+    expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(PROJECTS.length);
+    expect(JSON.stringify(PROJECTS)).not.toMatch(/YOUR RESULT|CONFIRMAR|"#"/);
+    for (const project of PROJECTS) {
+      expect(project.link || project.caseStudy).withContext(project.id).toBeTruthy();
+      if (project.link) expect(project.link).toMatch(/^https:\/\//);
+    }
+    const ids = Array.from(element.querySelectorAll('[id]')).map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('should fill the first row in order and alternate tones in every direction', () => {
+    for (const count of [1, 2, 3]) {
+      const columns = toColumns(PROJECTS, count);
+      expect(columns.map((c) => c[0].project)).toEqual(PROJECTS.slice(0, count));
+      columns.forEach((column, c) => column.forEach((card, r) => {
+        if (r > 0) expect(card.dark).not.toBe(column[r - 1].dark);
+        if (c > 0) expect(card.dark).not.toBe(columns[c - 1][r].dark);
+      }));
+    }
+  });
+
+  it('should filter by category and update the counter', async () => {
+    buttonWith('Frontend').click();
+    await fixture.whenStable();
+    expect(buttonWith('Frontend').getAttribute('aria-pressed')).toBe('true');
+    expect(element.querySelectorAll('article').length).toBe(2);
+    expect(element.querySelector('[aria-live]')?.textContent?.trim()).toBe('2 projects');
+  });
+
+  it('should show nine projects first and the rest on demand', async () => {
+    expect(element.querySelectorAll('article').length).toBe(9);
+    buttonWith('more').click();
+    await fixture.whenStable();
+    expect(element.querySelectorAll('article').length).toBe(PROJECTS.length);
+    expect(buttonWith('more')).toBeUndefined();
+  });
+});

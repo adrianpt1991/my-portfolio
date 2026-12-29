@@ -11,6 +11,7 @@
   --color-card-light: #e1e6ef;
   --color-section: #a3b1cc; /* section background: use navy on top, white fails AA */
   --color-shape: #e5e9f2; /* decorative shapes and light sections */
+  --color-surface: #f2f4f9; /* dialogs, and text on dark cards */
   --color-muted: #3a4266; /* secondary text on light */
   --color-muted-on-dark: #c9cee3; /* secondary text on dark */
 
@@ -28,6 +29,12 @@
   --text-body--line-height: 1.55;
   --text-label: clamp(0.8125rem, 0.771rem + 0.185vw, 0.9375rem); /* 13 to 15px */
   --text-label--line-height: 1.5;
+
+  /* Fixed sizes for project cards */
+  --text-small: 0.9375rem; /* 15px */
+  --text-small--line-height: 1.55;
+  --text-tag: 0.8125rem; /* 13px */
+  --text-tag--line-height: 1.25;
 }
 
 body {
